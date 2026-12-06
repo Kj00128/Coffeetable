@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    /* 한글이 단어 단위로 줄바꿈되도록 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}
