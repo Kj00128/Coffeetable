@@ -14,7 +14,7 @@ export function SortSelect({ value, onChange }: Props) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as SortKey)}
-        className="appearance-none rounded border border-stone-300 bg-white py-2 pl-3 pr-9 text-sm focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15"
+        className="appearance-none rounded border border-stone-300 bg-white py-2 pl-3 pr-9 text-sm focus:border-ink focus:outline-none focus:ring-2 focus:ring-accent/30"
       >
         {SORT_OPTIONS.map((o) => (
           <option key={o.value} value={o.value}>

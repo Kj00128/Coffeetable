@@ -14,13 +14,13 @@ interface Props {
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 function SectionTitle({ children }: { children: ReactNode }) {
-  return <h3 className="border-b border-stone-300 pb-2 font-serif text-base font-semibold">{children}</h3>;
+  return <h3 className="border-b border-stone-400/60 pb-2 font-serif text-base font-semibold">{children}</h3>;
 }
 
 function SpecRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-stone-200 py-2.5 text-sm">
-      <dt className="text-stone-500">{label}</dt>
+    <div className="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-stone-200 py-2.5 text-sm last:border-b-0">
+      <dt className="text-stone-600">{label}</dt>
       <dd>{children}</dd>
     </div>
   );
@@ -88,22 +88,22 @@ export function BeanDetailModal({ bean, onClose }: Props) {
       aria-modal="true"
       aria-labelledby={titleId}
     >
-      <div className="absolute inset-0 bg-stone-900/40" onClick={onClose} aria-hidden="true" />
+      <div className="absolute inset-0 bg-ink/50" onClick={onClose} aria-hidden="true" />
 
       <div
         ref={panelRef}
-        className="relative flex h-full w-full flex-col bg-paper shadow-xl sm:max-w-xl sm:border-l sm:border-stone-300"
+        className="relative flex h-full w-full flex-col bg-sand shadow-xl sm:max-w-xl sm:border-l sm:border-stone-400/50"
       >
         <div className="h-1.5 shrink-0" style={{ backgroundColor: theme.bar }} />
 
-        <div className="flex shrink-0 items-center justify-between border-b border-stone-200 px-5 py-3">
-          <span className="text-sm text-stone-500">원두 상세</span>
+        <div className="flex shrink-0 items-center justify-between border-b border-stone-400/40 px-5 py-3">
+          <span className="text-sm text-stone-600">원두 상세</span>
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label="닫기"
-            className="-mr-1.5 rounded p-1.5 text-stone-600 hover:bg-stone-200/60 hover:text-ink"
+            className="-mr-1.5 rounded p-1.5 text-stone-600 hover:bg-stone-300/70 hover:text-ink"
           >
             <X size={20} />
           </button>
@@ -123,7 +123,7 @@ export function BeanDetailModal({ bean, onClose }: Props) {
             <div>
               <p className="flex items-center gap-2 text-sm text-stone-600">
                 <span className="font-semibold text-stone-800">{roastery.name}</span>
-                <span className="border-l border-stone-300 pl-2">{roastery.region}</span>
+                <span className="border-l border-stone-400 pl-2">{roastery.region}</span>
               </p>
               <h2 id={titleId} className="mt-2 font-serif text-2xl font-semibold leading-snug">
                 {bean.name}
@@ -131,8 +131,8 @@ export function BeanDetailModal({ bean, onClose }: Props) {
               <p
                 className={`mt-3 inline-block rounded-sm border px-2 py-0.5 text-xs font-medium ${
                   bean.is_available
-                    ? 'border-stone-300 bg-white text-stone-700'
-                    : 'border-stone-300 bg-stone-200 text-stone-600'
+                    ? 'border-transparent bg-paper text-ink'
+                    : 'border-stone-400/60 bg-stone-300/60 text-stone-700'
                 }`}
               >
                 {bean.is_available ? '판매 중' : '품절'}
@@ -154,7 +154,7 @@ export function BeanDetailModal({ bean, onClose }: Props) {
 
             <section>
               <SectionTitle>스펙</SectionTitle>
-              <dl>
+              <dl className="mt-3 rounded bg-paper px-4">
                 <SpecRow label="산지/농장">{bean.origin}</SpecRow>
                 {bean.variety && <SpecRow label="품종">{bean.variety}</SpecRow>}
                 <SpecRow label="가공 방식">{bean.process}</SpecRow>
@@ -184,7 +184,7 @@ export function BeanDetailModal({ bean, onClose }: Props) {
 
             <section>
               <SectionTitle>로스터리 소개</SectionTitle>
-              <div className="mt-3 flex gap-3 rounded border border-stone-200 bg-white p-4">
+              <div className="mt-3 flex gap-3 rounded bg-paper p-4">
                 {hasLogo && (
                   <img
                     src={roastery.logo_url as string}
@@ -200,7 +200,7 @@ export function BeanDetailModal({ bean, onClose }: Props) {
                     href={roastery.website_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-stone-700 underline underline-offset-2 hover:text-ink"
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-accent-ink underline underline-offset-2 hover:text-ink"
                   >
                     공식몰 방문
                     <ExternalLink size={12} aria-hidden="true" />
@@ -211,12 +211,12 @@ export function BeanDetailModal({ bean, onClose }: Props) {
           </div>
         </div>
 
-        <div className="shrink-0 border-t border-stone-300 bg-paper px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+        <div className="shrink-0 border-t border-stone-400/50 bg-sand px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
           <a
             href={bean.product_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex w-full items-center justify-center gap-2 rounded bg-ink px-4 py-3 text-sm font-semibold text-paper hover:bg-stone-700"
+            className="flex w-full items-center justify-center gap-2 rounded bg-accent px-4 py-3 text-sm font-semibold text-ink hover:bg-accent-light"
           >
             공식 로스터리에서 구매하기
             <ExternalLink size={16} aria-hidden="true" />

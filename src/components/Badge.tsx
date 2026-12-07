@@ -8,7 +8,7 @@ interface Props {
 export function Badge({ tone = 'outline', children }: Props) {
   const toneClass =
     tone === 'muted'
-      ? 'border-stone-200 bg-stone-100 text-stone-800'
+      ? 'border-sand bg-sand text-ink'
       : 'border-stone-300 bg-white text-stone-700';
 
   return (

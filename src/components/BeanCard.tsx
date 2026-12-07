@@ -28,7 +28,7 @@ export function BeanCard({ bean, onSelect }: Props) {
 
   return (
     <article
-      className={`relative flex w-full flex-col overflow-hidden rounded border border-stone-300 bg-white transition-colors hover:border-stone-500 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink/40 ${
+      className={`relative flex w-full flex-col overflow-hidden rounded border border-stone-300 bg-white transition-colors hover:border-ink has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${
         bean.is_available ? '' : 'opacity-70'
       }`}
     >

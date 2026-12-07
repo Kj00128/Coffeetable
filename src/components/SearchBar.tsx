@@ -22,7 +22,7 @@ export function SearchBar({ value, onChange }: Props) {
         onChange={(e) => onChange(e.target.value)}
         placeholder="원두명, 산지, 플레이버 노트 검색"
         aria-label="원두 검색"
-        className="w-full rounded border border-stone-300 bg-white py-3 pl-10 pr-10 text-[15px] placeholder:text-stone-400 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15"
+        className="w-full rounded border border-stone-300 bg-white py-3 pl-10 pr-10 text-[15px] placeholder:text-stone-400 focus:border-ink focus:outline-none focus:ring-2 focus:ring-accent/30"
       />
       {value && (
         <button

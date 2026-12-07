@@ -15,7 +15,7 @@ interface GroupProps {
 function FilterGroup({ legend, options, selected, onToggle }: GroupProps) {
   return (
     <fieldset>
-      <legend className="mb-2 text-sm font-semibold">{legend}</legend>
+      <legend className="mb-2 text-sm font-semibold text-ink">{legend}</legend>
       <div className="flex flex-wrap gap-1.5">
         {options.map((option) => {
           const active = selected.includes(option.value);
@@ -28,7 +28,7 @@ function FilterGroup({ legend, options, selected, onToggle }: GroupProps) {
               className={`rounded-full border px-3 py-1 text-[13px] transition-colors ${
                 active
                   ? 'border-ink bg-ink text-paper'
-                  : 'border-stone-300 bg-white text-stone-700 hover:border-stone-500'
+                  : 'border-stone-400/50 bg-paper text-stone-700 hover:border-ink'
               }`}
             >
               {option.label}
@@ -56,14 +56,14 @@ interface Props {
 
 export function FilterPanel(props: Props) {
   return (
-    <div className="space-y-6 rounded border border-stone-300 bg-white p-4 lg:border-0 lg:bg-transparent lg:p-0">
+    <div className="space-y-6 rounded bg-sand p-4">
       <div className="flex items-center justify-between">
         <h2 className="font-serif text-base font-semibold">필터</h2>
         <button
           type="button"
           onClick={props.onReset}
           disabled={props.activeCount === 0}
-          className="inline-flex items-center gap-1 text-xs text-stone-600 underline-offset-2 hover:underline disabled:cursor-not-allowed disabled:text-stone-400 disabled:no-underline"
+          className="inline-flex items-center gap-1 text-xs text-stone-700 underline-offset-2 hover:underline disabled:cursor-not-allowed disabled:text-stone-500 disabled:no-underline"
         >
           <RotateCcw size={12} aria-hidden="true" />
           초기화
