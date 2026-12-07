@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MapPin } from 'lucide-react';
 import type { BeanWithRoastery } from '../types';
+import { beanHref } from '../hooks/useRoute';
 import { getFlavorTheme } from '../lib/flavorTheme';
 import { formatKRW, formatWeight, pricePer100g } from '../lib/format';
 import { Badge } from './Badge';
@@ -9,7 +10,6 @@ import { RoastScale } from './RoastScale';
 
 interface Props {
   bean: BeanWithRoastery;
-  onSelect: (bean: BeanWithRoastery) => void;
 }
 
 /**
@@ -18,7 +18,7 @@ interface Props {
  * - image_url 이 있으면: 상단에 4:3 상품 사진 + 동일한 스펙 영역
  * 빈 이미지 박스나 깨진 이미지는 어떤 경우에도 노출하지 않습니다.
  */
-export function BeanCard({ bean, onSelect }: Props) {
+export function BeanCard({ bean }: Props) {
   const [imageFailed, setImageFailed] = useState(false);
   const { roastery } = bean;
 
@@ -58,15 +58,11 @@ export function BeanCard({ bean, onSelect }: Props) {
           </div>
         )}
 
-        {/* 제목 버튼이 카드 전체를 덮어 클릭/키보드 접근이 가능합니다. */}
+        {/* 제목 링크가 카드 전체를 덮어 클릭/키보드 접근이 가능하고, 새 탭으로도 열 수 있습니다. */}
         <h3 className="font-serif text-[17px] font-semibold leading-snug">
-          <button
-            type="button"
-            onClick={() => onSelect(bean)}
-            className="text-left outline-none after:absolute after:inset-0"
-          >
+          <a href={beanHref(bean.id)} className="outline-none after:absolute after:inset-0">
             {bean.name}
-          </button>
+          </a>
         </h3>
 
         <ul className="flex flex-wrap gap-1.5">
