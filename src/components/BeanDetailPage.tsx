@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { APP_NAME } from '../constants';
-import { LIST_HREF, backToList } from '../hooks/useRoute';
+import { BEANS_HREF, backToList } from '../hooks/useRoute';
 import { getFlavorTheme } from '../lib/flavorTheme';
 import { formatKRW, formatWeight, pricePer100g } from '../lib/format';
 import type { BeanWithRoastery } from '../types';
@@ -44,12 +44,12 @@ export function BeanDetailPage({ bean }: { bean: BeanWithRoastery }) {
   return (
     <article>
       <a
-        href={LIST_HREF}
+        href={BEANS_HREF}
         onClick={backToList}
         className="inline-flex items-center gap-1.5 py-2 text-sm text-stone-700 hover:text-ink"
       >
         <ArrowLeft size={16} aria-hidden="true" />
-        목록으로
+        원두 목록으로
       </a>
 
       {/* 사진이 없으면 첫 플레이버 노트 색상의 헤더, 있으면 색상 라인만 */}
