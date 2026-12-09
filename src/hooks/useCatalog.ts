@@ -43,5 +43,5 @@ export function useCatalog() {
     });
   }, [data]);
 
-  return { status, errorMessage, beans, source: data?.source ?? null, retry };
+  return { status, errorMessage, roasteries: data?.roasteries ?? [], beans, source: data?.source ?? null, retry };
 }

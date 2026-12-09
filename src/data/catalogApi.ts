@@ -3,8 +3,21 @@ import { mockBeans, mockRoasteries } from './mockData';
 import type { Bean, CatalogData, Roastery } from '../types';
 
 /** DB의 null/빈 문자열/숫자 문자열 등을 UI가 기대하는 형태로 맞춥니다. */
+function toNumberOrNull(value: unknown): number | null {
+  if (value === null || value === undefined || value === '') return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
 function normalizeRoastery(r: Roastery): Roastery {
-  return { ...r, logo_url: r.logo_url || null, is_partner: Boolean(r.is_partner) };
+  return {
+    ...r,
+    logo_url: r.logo_url || null,
+    address: r.address || null,
+    latitude: toNumberOrNull(r.latitude),
+    longitude: toNumberOrNull(r.longitude),
+    is_partner: Boolean(r.is_partner),
+  };
 }
 
 function normalizeBean(b: Bean): Bean {

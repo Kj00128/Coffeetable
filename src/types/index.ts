@@ -6,6 +6,10 @@ export interface Roastery {
   website_url: string;
   description: string;
   logo_url: string | null;
+  /** 지도 표시용. 없으면 목록에서만 보입니다. */
+  address: string | null;
+  latitude: number | null;
+  longitude: number | null;
   is_partner: boolean;
 }
 

@@ -18,10 +18,10 @@ const SECTIONS = [
   },
   {
     href: ROASTERIES_HREF,
-    title: '로스터리와 카페',
-    description: '로스터리와 로스터리 카페를 소개해요. 어떤 곳에서 어떤 원두를 볶는지 알아볼 수 있어요.',
+    title: '로스터리',
+    description: '로스터리를 목록과 지도로 둘러보고, 각 로스터리의 원두를 확인해 보세요.',
     Icon: Store,
-    ready: false,
+    ready: true,
   },
   {
     href: RECIPES_HREF,

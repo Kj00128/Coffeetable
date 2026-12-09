@@ -15,8 +15,9 @@ const NAV = [
 ] as const;
 
 export function Header({ route }: { route: Route }) {
-  // 원두 상세 페이지에서는 '원두' 메뉴를 활성 상태로 표시
-  const section = route.name === 'bean' ? 'beans' : route.name;
+  // 상세 페이지에서는 소속 메뉴(원두, 로스터리)를 활성 상태로 표시
+  const section =
+    route.name === 'bean' ? 'beans' : route.name === 'roastery' ? 'roasteries' : route.name;
 
   return (
     <header className="bg-ink text-paper">

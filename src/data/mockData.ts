@@ -21,6 +21,9 @@ export const mockRoasteries: Roastery[] = [
     website_url: 'https://example.com/monochrome',
     description: '성수동 골목의 작은 로스터리. 밝고 깨끗한 산미를 살린 약배전 싱글 오리진에 집중합니다.',
     logo_url: null,
+    address: '서울 성동구 성수동 일대 (샘플 위치)',
+    latitude: 37.5446,
+    longitude: 127.0557,
     is_partner: false,
   },
   {
@@ -30,6 +33,9 @@ export const mockRoasteries: Roastery[] = [
     website_url: 'https://example.com/neoul',
     description: '전포동에서 시작한 로스터리. 내추럴·허니 가공 원두의 선명한 과일 풍미를 소개합니다.',
     logo_url: null,
+    address: '부산 부산진구 전포동 일대 (샘플 위치)',
+    latitude: 35.1537,
+    longitude: 129.0647,
     is_partner: false,
   },
   {
@@ -39,6 +45,9 @@ export const mockRoasteries: Roastery[] = [
     website_url: 'https://example.com/blue-door',
     description: '강릉 바닷가 마을의 로스터리. 매일 마시기 좋은 균형 잡힌 중배전과 단맛을 지향합니다.',
     logo_url: null,
+    address: '강원 강릉시 안목해변 일대 (샘플 위치)',
+    latitude: 37.7712,
+    longitude: 128.9487,
     is_partner: false,
   },
   {
@@ -48,6 +57,9 @@ export const mockRoasteries: Roastery[] = [
     website_url: 'https://example.com/doldam',
     description: '제주 구좌의 돌담 옆 작업실에서 로스팅합니다. 묵직한 단맛의 강배전과 소량 실험 로트를 함께 다룹니다.',
     logo_url: null,
+    address: '제주 제주시 구좌읍 일대 (샘플 위치)',
+    latitude: 33.5235,
+    longitude: 126.8610,
     is_partner: false,
   },
 ];
