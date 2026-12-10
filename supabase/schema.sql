@@ -52,3 +52,111 @@ create policy "Public read beans"
 alter table public.roasteries add column if not exists address text;
 alter table public.roasteries add column if not exists latitude double precision;
 alter table public.roasteries add column if not exists longitude double precision;
+
+-- 칼럼 / 커피 노트
+-- body: 빈 줄로 문단을 나누고, '## '로 시작하는 줄은 소제목이 됩니다.
+-- is_featured: 홈의 '이번 달의 칼럼'에 올릴 글 (여러 개면 가장 최신 글)
+create table if not exists public.articles (
+  id               uuid primary key default gen_random_uuid(),
+  title            text not null,
+  excerpt          text not null default '',
+  category         text not null default '칼럼',
+  body             text not null default '',
+  cover_image_url  text,
+  author           text,
+  published_at     date not null default current_date,
+  is_featured      boolean not null default false,
+  is_published     boolean not null default true
+);
+
+create index if not exists articles_published_at_idx on public.articles (published_at desc);
+
+alter table public.articles enable row level security;
+
+-- 공개된 글만 읽기 가능
+drop policy if exists "Public read published articles" on public.articles;
+create policy "Public read published articles"
+  on public.articles for select
+  to anon, authenticated
+  using (is_published);
+
+-- =====================================================================
+-- 회원 (Supabase Auth)
+-- 회원 계정 자체(이메일, 비밀번호)는 Supabase 가 auth.users 에서 관리합니다.
+-- 아래 profiles 는 사이트에서 쓰는 추가 정보입니다. 회원 1명당 1행.
+-- =====================================================================
+
+create table if not exists public.profiles (
+  id                      uuid primary key references auth.users (id) on delete cascade,
+  nickname                text check (char_length(nickname) <= 20),
+  marketing_opt_in        boolean not null default false,
+  preferred_roast_levels  text[] not null default '{}',
+  preferred_processes     text[] not null default '{}',
+  preferred_flavors       text[] not null default '{}',
+  brew_methods            text[] not null default '{}',
+  terms_agreed_at         timestamptz,
+  created_at              timestamptz not null default now(),
+  updated_at              timestamptz not null default now()
+);
+
+alter table public.profiles enable row level security;
+
+-- 본인 프로필만 읽고, 만들고, 고칠 수 있습니다.
+drop policy if exists "Own profile read" on public.profiles;
+create policy "Own profile read" on public.profiles
+  for select to authenticated using ((select auth.uid()) = id);
+
+drop policy if exists "Own profile insert" on public.profiles;
+create policy "Own profile insert" on public.profiles
+  for insert to authenticated with check ((select auth.uid()) = id);
+
+drop policy if exists "Own profile update" on public.profiles;
+create policy "Own profile update" on public.profiles
+  for update to authenticated using ((select auth.uid()) = id) with check ((select auth.uid()) = id);
+
+-- 가입하면 profiles 행을 자동으로 만듭니다. (가입 화면에서 보낸 닉네임, 마케팅 동의, 약관 동의 반영)
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.profiles (id, nickname, marketing_opt_in, terms_agreed_at)
+  values (
+    new.id,
+    nullif(left(coalesce(new.raw_user_meta_data ->> 'nickname', ''), 20), ''),
+    coalesce((new.raw_user_meta_data ->> 'marketing_opt_in')::boolean, false),
+    case when (new.raw_user_meta_data ->> 'terms_agreed')::boolean then now() else null end
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- 찜한 원두
+create table if not exists public.wishlists (
+  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  bean_id     uuid not null references public.beans (id) on delete cascade,
+  created_at  timestamptz not null default now(),
+  primary key (user_id, bean_id)
+);
+
+alter table public.wishlists enable row level security;
+
+drop policy if exists "Own wishlist read" on public.wishlists;
+create policy "Own wishlist read" on public.wishlists
+  for select to authenticated using ((select auth.uid()) = user_id);
+
+drop policy if exists "Own wishlist insert" on public.wishlists;
+create policy "Own wishlist insert" on public.wishlists
+  for insert to authenticated with check ((select auth.uid()) = user_id);
+
+drop policy if exists "Own wishlist delete" on public.wishlists;
+create policy "Own wishlist delete" on public.wishlists
+  for delete to authenticated using ((select auth.uid()) = user_id);

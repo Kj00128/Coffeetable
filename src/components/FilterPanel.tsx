@@ -15,7 +15,7 @@ interface GroupProps {
 function FilterGroup({ legend, options, selected, onToggle }: GroupProps) {
   return (
     <fieldset>
-      <legend className="mb-2 text-sm font-semibold text-ink">{legend}</legend>
+      <legend className="eyebrow mb-3 font-semibold text-ink">{legend}</legend>
       <div className="flex flex-wrap gap-1.5">
         {options.map((option) => {
           const active = selected.includes(option.value);
@@ -25,10 +25,8 @@ function FilterGroup({ legend, options, selected, onToggle }: GroupProps) {
               type="button"
               aria-pressed={active}
               onClick={() => onToggle(option.value)}
-              className={`rounded-full border px-3 py-1 text-[13px] transition-colors ${
-                active
-                  ? 'border-ink bg-ink text-paper'
-                  : 'border-stone-400/50 bg-paper text-stone-700 hover:border-ink'
+              className={`border px-3 py-1.5 font-sans text-[13px] transition-colors ${
+                active ? 'border-ink bg-ink text-paper' : 'border-stone-300 bg-paper text-stone-700 hover:border-ink'
               }`}
             >
               {option.label}
@@ -56,14 +54,14 @@ interface Props {
 
 export function FilterPanel(props: Props) {
   return (
-    <div className="space-y-6 rounded bg-sand p-4">
-      <div className="flex items-center justify-between">
-        <h2 className="font-serif text-base font-semibold">필터</h2>
+    <div className="space-y-7 border border-stone-300 bg-sand/40 p-5">
+      <div className="flex items-center justify-between border-b border-stone-300 pb-4">
+        <h2 className="text-lg">필터</h2>
         <button
           type="button"
           onClick={props.onReset}
           disabled={props.activeCount === 0}
-          className="inline-flex items-center gap-1 text-xs text-stone-700 underline-offset-2 hover:underline disabled:cursor-not-allowed disabled:text-stone-500 disabled:no-underline"
+          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-stone-700 hover:text-ink disabled:cursor-not-allowed disabled:text-stone-400"
         >
           <RotateCcw size={12} aria-hidden="true" />
           초기화

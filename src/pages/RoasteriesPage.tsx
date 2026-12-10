@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { List, Map as MapIcon } from 'lucide-react';
 import { ErrorBox } from '../components/ErrorBox';
+import { PageHeading } from '../components/PageHeading';
 import { RoasteryCard } from '../components/RoasteryCard';
 import { RoasteryMap, type MapPoint } from '../components/RoasteryMap';
 import type { useCatalog } from '../hooks/useCatalog';
@@ -19,18 +20,18 @@ function ViewToggle({ view }: { view: 'list' | 'map' }) {
   ] as const;
 
   return (
-    <div role="group" aria-label="보기 방식" className="inline-flex rounded border border-stone-300 bg-white p-0.5">
+    <div role="group" aria-label="보기 방식" className="inline-flex border border-ink">
       {items.map(({ key, label, href, Icon }) => (
         <a
           key={key}
           href={href}
           onClick={replaceHash}
           aria-current={view === key ? 'true' : undefined}
-          className={`inline-flex items-center gap-1.5 rounded-sm px-3.5 py-1.5 text-sm font-medium transition-colors ${
+          className={`inline-flex items-center gap-2 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] transition-colors ${
             view === key ? 'bg-ink text-paper' : 'text-stone-700 hover:text-ink'
           }`}
         >
-          <Icon size={15} aria-hidden="true" />
+          <Icon size={14} strokeWidth={1.5} aria-hidden="true" />
           {label}
         </a>
       ))}
@@ -69,20 +70,17 @@ export function RoasteriesPage({ catalog, view }: Props) {
 
   return (
     <>
-      <section className="flex flex-wrap items-end justify-between gap-4 py-10 sm:py-12">
-        <div>
-          <h1 className="font-serif text-3xl font-semibold leading-tight sm:text-4xl">로스터리</h1>
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-stone-600">
-            국내 스페셜티 로스터리를 목록이나 지도로 둘러보고, 각 로스터리의 원두를 확인해 보세요.
-          </p>
-        </div>
-        <ViewToggle view={view} />
-      </section>
+      <PageHeading
+        eyebrow="Roasteries"
+        title="로스터리"
+        description="국내 스페셜티 로스터리를 목록이나 지도로 둘러보고, 각 로스터리의 원두를 확인해 보세요."
+        aside={<ViewToggle view={view} />}
+      />
 
       {catalog.status === 'loading' && (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-busy="true" aria-label="로스터리를 불러오는 중">
+        <div className="grid gap-5 sm:grid-cols-2 2xl:grid-cols-3" aria-busy="true" aria-label="로스터리를 불러오는 중">
           {Array.from({ length: 3 }, (_, i) => (
-            <div key={i} className="h-48 rounded bg-sand/60" />
+            <div key={i} className="h-56 bg-sand/50" />
           ))}
         </div>
       )}
@@ -90,17 +88,17 @@ export function RoasteriesPage({ catalog, view }: Props) {
       {catalog.status === 'error' && <ErrorBox message={catalog.errorMessage} onRetry={catalog.retry} />}
 
       {catalog.status === 'ready' && roasteries.length === 0 && (
-        <div className="rounded border border-dashed border-stone-300 px-6 py-16 text-center">
-          <p className="font-semibold">아직 등록된 로스터리가 없어요.</p>
+        <div className="border border-dashed border-stone-300 px-6 py-16 text-center">
+          <p className="text-lg">아직 등록된 로스터리가 없어요.</p>
         </div>
       )}
 
       {catalog.status === 'ready' && roasteries.length > 0 && view === 'list' && (
-        <section aria-label="로스터리 목록">
-          <p className="mb-4 border-b border-stone-300 pb-3 text-sm text-stone-600" aria-live="polite">
-            로스터리 <span className="font-semibold text-ink">{roasteries.length}</span>곳
+        <section aria-label="로스터리 목록" className="pb-16">
+          <p className="eyebrow mb-6 border-b border-ink pb-3" aria-live="polite">
+            로스터리 <span className="text-ink">{roasteries.length}</span>곳
           </p>
-          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid gap-5 sm:grid-cols-2 2xl:grid-cols-3">
             {roasteries.map((r) => (
               <li key={r.id} className="flex">
                 <RoasteryCard roastery={r} beanCount={beanCounts.get(r.id) ?? 0} />
@@ -111,49 +109,46 @@ export function RoasteriesPage({ catalog, view }: Props) {
       )}
 
       {catalog.status === 'ready' && roasteries.length > 0 && view === 'map' && (
-        <section aria-label="로스터리 지도">
-          <p className="mb-4 border-b border-stone-300 pb-3 text-sm text-stone-600">
-            지도의 핀이나 오른쪽 목록을 눌러 로스터리를 확인해 보세요.
+        <section aria-label="로스터리 지도" className="pb-16">
+          <p className="mb-6 border-b border-ink pb-3 font-sans text-sm text-stone-600">
+            지도의 핀이나 목록을 눌러 로스터리를 확인해 보세요.
           </p>
 
           {points.length > 0 ? (
-            <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
-              <div className="relative isolate h-[55vh] min-h-[22rem] overflow-hidden rounded border border-stone-300 lg:h-[34rem]">
+            <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_19rem]">
+              <div className="relative isolate h-[55vh] min-h-[22rem] overflow-hidden border border-stone-300 xl:h-[34rem]">
                 <RoasteryMap points={points} selectedId={selectedId} onSelect={setSelectedId} />
               </div>
 
-              <ul className="space-y-2 lg:max-h-[34rem] lg:overflow-y-auto">
+              <ul className="border-t border-stone-300 xl:max-h-[34rem] xl:overflow-y-auto">
                 {located.map((r) => {
                   const selected = r.id === selectedId;
                   return (
-                    <li
-                      key={r.id}
-                      className={`rounded border bg-white ${selected ? 'border-ink' : 'border-stone-300'}`}
-                    >
+                    <li key={r.id} className={`border-b border-stone-300 ${selected ? 'bg-sand/40' : ''}`}>
                       <button
                         type="button"
                         aria-pressed={selected}
                         onClick={() => setSelectedId(r.id)}
-                        className="flex w-full items-center justify-between gap-3 p-4 text-left"
+                        className="flex w-full items-center justify-between gap-3 px-2 py-4 text-left"
                       >
                         <span className="min-w-0">
-                          <span className="block font-serif text-base font-semibold">{r.name}</span>
-                          <span className="mt-0.5 block text-xs text-stone-600">{r.region}</span>
+                          <span className={`block text-[17px] ${selected ? 'italic' : ''}`}>{r.name}</span>
+                          <span className="eyebrow mt-1 block text-[10px]">{r.region}</span>
                         </span>
-                        <span className="shrink-0 text-xs text-stone-600">
+                        <span className="shrink-0 font-mono text-xs text-stone-600">
                           원두 <span className="tabular-nums">{beanCounts.get(r.id) ?? 0}</span>종
                         </span>
                       </button>
 
                       {selected && (
-                        <div className="border-t border-stone-200 px-4 pb-4 pt-3">
-                          <p className="text-sm leading-relaxed text-stone-700">{r.description}</p>
-                          {r.address && <p className="mt-2 text-xs text-stone-600">{r.address}</p>}
+                        <div className="px-2 pb-5">
+                          <p className="text-[15px] leading-[1.8] text-stone-700">{r.description}</p>
+                          {r.address && <p className="mt-2 font-sans text-xs text-stone-600">{r.address}</p>}
                           <a
                             href={roasteryHref(r.id)}
-                            className="mt-3 inline-block text-sm font-medium text-accent-ink underline underline-offset-2 hover:text-ink"
+                            className="text-link mt-4 inline-block font-mono text-xs uppercase tracking-[0.16em]"
                           >
-                            로스터리 자세히 보기
+                            로스터리 보기
                           </a>
                         </div>
                       )}
@@ -163,14 +158,14 @@ export function RoasteriesPage({ catalog, view }: Props) {
               </ul>
             </div>
           ) : (
-            <div className="rounded border border-dashed border-stone-300 px-6 py-16 text-center">
-              <p className="font-semibold">지도에 표시할 위치 정보가 아직 없어요.</p>
-              <p className="mt-1 text-sm text-stone-600">목록 보기에서 로스터리를 확인할 수 있어요.</p>
+            <div className="border border-dashed border-stone-300 px-6 py-16 text-center">
+              <p className="text-lg">지도에 표시할 위치 정보가 아직 없어요.</p>
+              <p className="mt-2 font-sans text-sm text-stone-600">목록 보기에서 로스터리를 확인할 수 있어요.</p>
             </div>
           )}
 
           {points.length > 0 && unlocatedCount > 0 && (
-            <p className="mt-4 text-sm text-stone-600">
+            <p className="mt-4 font-sans text-sm text-stone-600">
               위치 정보가 없는 로스터리 {unlocatedCount}곳은 목록 보기에서 확인할 수 있어요.
             </p>
           )}

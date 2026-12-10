@@ -14,7 +14,7 @@ export function SortSelect({ value, onChange }: Props) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as SortKey)}
-        className="appearance-none rounded border border-stone-300 bg-white py-2 pl-3 pr-9 text-sm focus:border-ink focus:outline-none focus:ring-2 focus:ring-accent/30"
+        className="appearance-none border-0 border-b border-stone-400 bg-transparent py-1.5 pl-0 pr-7 font-mono text-xs uppercase tracking-[0.14em] focus:border-ink focus:outline-none focus:ring-0"
       >
         {SORT_OPTIONS.map((o) => (
           <option key={o.value} value={o.value}>
@@ -24,7 +24,7 @@ export function SortSelect({ value, onChange }: Props) {
       </select>
       <ChevronDown
         size={16}
-        className="pointer-events-none absolute right-3 text-stone-500"
+        className="pointer-events-none absolute right-0 text-stone-500"
         aria-hidden="true"
       />
     </label>

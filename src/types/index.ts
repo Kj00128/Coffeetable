@@ -43,3 +43,50 @@ export interface CatalogData {
 }
 
 export type SortKey = 'default' | 'price-asc' | 'per100g-asc';
+
+/** Supabase `articles` 테이블 (칼럼, 커피 노트) */
+export interface Article {
+  id: string;
+  title: string;
+  /** 목록과 홈에 보이는 한두 문장 요약 */
+  excerpt: string;
+  /** 예: 칼럼, 산지, 가공, 추출, 보관 */
+  category: string;
+  /** 본문. 빈 줄로 문단을 나누고, '## '로 시작하는 줄은 소제목이 됩니다. */
+  body: string;
+  cover_image_url: string | null;
+  author: string | null;
+  /** YYYY-MM-DD */
+  published_at: string;
+  /** 홈의 '이번 달의 칼럼'에 올릴 글 */
+  is_featured: boolean;
+  is_published: boolean;
+}
+
+/** Supabase `profiles` 테이블 (회원 1명당 1행, auth.users 와 같은 id) */
+export interface Profile {
+  id: string;
+  nickname: string | null;
+  marketing_opt_in: boolean;
+  /** 커피 취향 (마이페이지에서 선택) */
+  preferred_roast_levels: string[];
+  preferred_processes: string[];
+  preferred_flavors: string[];
+  brew_methods: string[];
+  /** 필수 약관에 동의한 시각 */
+  terms_agreed_at: string | null;
+  created_at: string;
+}
+
+export interface AuthUser {
+  id: string;
+  email: string;
+  created_at: string;
+}
+
+export type ProfileUpdate = Partial<
+  Pick<
+    Profile,
+    'nickname' | 'marketing_opt_in' | 'preferred_roast_levels' | 'preferred_processes' | 'preferred_flavors' | 'brew_methods'
+  >
+>;

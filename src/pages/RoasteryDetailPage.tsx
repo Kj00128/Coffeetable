@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ExternalLink, MapPin } from 'lucide-react';
+import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { BeanCard } from '../components/BeanCard';
 import { APP_NAME } from '../constants';
 import { ROASTERIES_HREF, backToRoasteries } from '../hooks/useRoute';
@@ -27,18 +27,19 @@ export function RoasteryDetailPage({ roastery, beans }: Props) {
   }, [roastery.name]);
 
   return (
-    <article>
+    <article className="pb-16">
       <a
         href={ROASTERIES_HREF}
         onClick={backToRoasteries}
-        className="inline-flex items-center gap-1.5 py-2 text-sm text-stone-700 hover:text-ink"
+        className="inline-flex items-center gap-2 py-2 font-mono text-xs uppercase tracking-[0.18em] text-stone-600 hover:text-ink"
       >
-        <ArrowLeft size={16} aria-hidden="true" />
-        로스터리 목록으로
+        <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
+        로스터리 목록
       </a>
 
-      <header className="mt-2 rounded-sm border-t-4 border-accent bg-sand px-5 py-6 sm:px-8 sm:py-8">
-        <div className="flex items-start gap-4">
+      <header className="max-w-3xl pb-12 pt-8 sm:pt-12">
+        <p className="eyebrow">{roastery.region}</p>
+        <div className="mt-5 flex items-center gap-4">
           {hasLogo && (
             <img
               src={roastery.logo_url as string}
@@ -47,36 +48,30 @@ export function RoasteryDetailPage({ roastery, beans }: Props) {
               className="h-14 w-14 shrink-0 object-contain"
             />
           )}
-          <div className="min-w-0">
-            <p className="flex items-center gap-1.5 text-sm text-stone-700">
-              <MapPin size={14} className="shrink-0" aria-hidden="true" />
-              {roastery.region}
-            </p>
-            <h1 className="mt-2 font-serif text-3xl font-semibold leading-tight sm:text-4xl">{roastery.name}</h1>
-          </div>
+          <h1 className="display text-[2rem] leading-tight sm:text-5xl">{roastery.name}</h1>
         </div>
 
-        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-stone-700">{roastery.description}</p>
-        {roastery.address && <p className="mt-3 text-sm text-stone-600">{roastery.address}</p>}
+        <p className="mt-8 text-[17px] leading-[1.95] text-stone-700 sm:text-lg">{roastery.description}</p>
+        {roastery.address && <p className="mt-4 font-sans text-sm text-stone-600">{roastery.address}</p>}
 
         <a
           href={roastery.website_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-2 rounded bg-accent px-5 py-3 text-sm font-semibold text-ink hover:bg-accent-light"
+          className="mt-8 inline-flex items-center gap-2 bg-accent px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-ink hover:bg-accent-light"
         >
-          공식몰 방문하기
-          <ExternalLink size={16} aria-hidden="true" />
+          공식몰 방문
+          <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
         </a>
       </header>
 
-      <section className="mt-10">
-        <h2 className="border-b border-stone-300 pb-3 font-serif text-xl font-semibold">
+      <section aria-labelledby="roastery-beans">
+        <h2 id="roastery-beans" className="eyebrow mb-6 border-b border-ink pb-3 font-semibold text-ink">
           원두 <span className="tabular-nums">{sortedBeans.length}</span>종
         </h2>
 
         {sortedBeans.length > 0 ? (
-          <ul className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid gap-5 sm:grid-cols-2 2xl:grid-cols-3">
             {sortedBeans.map((bean) => (
               <li key={bean.id} className="flex">
                 <BeanCard bean={bean} />
@@ -84,7 +79,7 @@ export function RoasteryDetailPage({ roastery, beans }: Props) {
             ))}
           </ul>
         ) : (
-          <p className="mt-5 text-sm text-stone-600">아직 등록된 원두가 없어요.</p>
+          <p className="font-sans text-sm text-stone-600">아직 등록된 원두가 없어요.</p>
         )}
       </section>
     </article>

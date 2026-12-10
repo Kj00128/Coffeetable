@@ -1,3 +1,6 @@
+/* index.html 은 사이트 이름을 직접 바꾸셨을 수 있어 건드리지 않고, 추가 폰트를 여기서 불러옵니다. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,9 +11,32 @@
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply bg-paper font-serif text-ink antialiased;
     /* 한글이 단어 단위로 줄바꿈되도록 */
     word-break: keep-all;
     overflow-wrap: break-word;
+  }
+
+  input,
+  select,
+  button {
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  /* 작은 대문자 라벨: 섹션 이름, 카테고리, 날짜 */
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-stone-600;
+  }
+
+  /* 큰 제목: 가늘고 자간이 넓은 명조 */
+  .display {
+    @apply font-serif font-light tracking-[0.08em];
+  }
+
+  /* 텍스트 링크 */
+  .text-link {
+    @apply text-accent-ink underline decoration-1 underline-offset-4 hover:text-ink;
   }
 }

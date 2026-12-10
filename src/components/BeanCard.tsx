@@ -1,82 +1,85 @@
-import { useState } from 'react';
 import { MapPin } from 'lucide-react';
-import type { BeanWithRoastery } from '../types';
-import { beanHref } from '../hooks/useRoute';
-import { getFlavorTheme } from '../lib/flavorTheme';
+import { beanHref, roasteryHref } from '../hooks/useRoute';
 import { formatKRW, formatWeight, pricePer100g } from '../lib/format';
+import type { BeanWithRoastery } from '../types';
 import { Badge } from './Badge';
+import { BeanLabelArt } from './BeanLabelArt';
+import { CoverImage } from './CoverImage';
 import { FlavorTag } from './FlavorTag';
 import { RoastScale } from './RoastScale';
+import { WishlistButton } from './WishlistButton';
 
 interface Props {
   bean: BeanWithRoastery;
+  /** 작게 보기: 한 줄에 더 많은 카드를 놓을 때 */
+  compact?: boolean;
 }
 
 /**
- * 하이브리드 카드
- * - image_url 이 없거나 이미지 로딩에 실패하면: 첫 플레이버 노트 색상의 헤더 바 + 스펙 중심 카드
- * - image_url 이 있으면: 상단에 4:3 상품 사진 + 동일한 스펙 영역
- * 빈 이미지 박스나 깨진 이미지는 어떤 경우에도 노출하지 않습니다.
+ * 원두 카드
+ * - 위: 4:3 사진 자리. image_url 이 있으면 상품 사진, 없거나 깨지면 원두 라벨 그림
+ * - 아래: 로스터리, 원두명, 산지·가공·배전도, 플레이버 노트, 가격
+ * - 품절: 사진을 흑백으로 흐리게 하고 '품절' 띠를 얹어 한눈에 구분
+ * 카드 전체를 누르면 원두 상세로, 로스터리 이름을 누르면 로스터리 페이지로 갑니다.
  */
-export function BeanCard({ bean }: Props) {
-  const [imageFailed, setImageFailed] = useState(false);
+export function BeanCard({ bean, compact = false }: Props) {
   const { roastery } = bean;
-
-  const theme = getFlavorTheme(bean.flavor_notes[0]);
-  const hasImage = Boolean(bean.image_url) && !imageFailed;
   const per100 = pricePer100g(bean.price, bean.weight_g);
+  const soldOut = !bean.is_available;
+  const badgeSize = compact ? 'sm' : 'md';
 
   return (
-    <article
-      className={`relative flex w-full flex-col overflow-hidden rounded border border-stone-300 bg-white transition-colors hover:border-ink has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${
-        bean.is_available ? '' : 'opacity-70'
-      }`}
-    >
-      {hasImage ? (
-        <img
-          src={bean.image_url as string}
-          alt={`${roastery.name} ${bean.name}`}
-          loading="lazy"
-          onError={() => setImageFailed(true)}
-          className="aspect-[4/3] w-full object-cover"
-        />
-      ) : (
-        <div
-          className="flex items-center justify-between gap-3 border-t-4 px-4 py-2.5 text-xs"
-          style={{ borderTopColor: theme.bar, backgroundColor: theme.soft, color: theme.ink }}
-        >
-          <span className="truncate font-semibold">{roastery.name}</span>
-          <span className="shrink-0 opacity-80">{roastery.region}</span>
+    <article className="group relative flex w-full flex-col border border-stone-300 bg-paper transition-colors hover:border-ink has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent">
+      <div className="relative aspect-[4/3] overflow-hidden border-b border-stone-300">
+        <div className={`h-full w-full ${soldOut ? 'opacity-35 grayscale' : ''}`}>
+          <CoverImage
+            src={bean.image_url}
+            alt={`${roastery.name} ${bean.name}`}
+            className="h-full"
+            muted={false}
+            fallback={<BeanLabelArt bean={bean} compact={compact} />}
+          />
         </div>
-      )}
-
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        {hasImage && (
-          <div className="flex items-center justify-between gap-3 text-xs text-stone-500">
-            <span className="truncate font-semibold text-stone-700">{roastery.name}</span>
-            <span className="shrink-0">{roastery.region}</span>
-          </div>
+        {soldOut && (
+          <span className="absolute inset-x-0 top-1/2 -translate-y-1/2 bg-ink py-2 text-center font-mono text-[11px] uppercase tracking-[0.3em] text-paper">
+            품절 · Sold out
+          </span>
         )}
+      </div>
+
+      <div className={`flex flex-1 flex-col ${compact ? 'gap-2.5 p-3.5' : 'gap-4 p-5'} ${soldOut ? 'text-stone-500' : ''}`}>
+        <p className={`eyebrow flex items-center justify-between gap-3 ${compact ? 'text-[10px] tracking-[0.16em]' : ''}`}>
+          {/* 카드 전체 링크 위로 올려서 따로 눌리게 합니다 */}
+          <a
+            href={roasteryHref(roastery.id)}
+            className="relative z-10 truncate underline-offset-4 hover:text-ink hover:underline"
+          >
+            {roastery.name}
+          </a>
+          {!compact && <span className="shrink-0 text-stone-500">{roastery.region}</span>}
+        </p>
 
         {/* 제목 링크가 카드 전체를 덮어 클릭/키보드 접근이 가능하고, 새 탭으로도 열 수 있습니다. */}
-        <h3 className="font-serif text-[17px] font-semibold leading-snug">
-          <a href={beanHref(bean.id)} className="outline-none after:absolute after:inset-0">
+        <h3 className={compact ? 'text-[15px] leading-snug' : 'text-xl leading-snug'}>
+          <a href={beanHref(bean.id)} className="outline-none after:absolute after:inset-0 group-hover:text-accent-ink">
             {bean.name}
           </a>
         </h3>
 
-        <ul className="flex flex-wrap gap-1.5">
-          <li className="max-w-full">
-            <Badge>
-              <MapPin size={11} className="shrink-0" aria-hidden="true" />
+        <ul className="flex flex-wrap items-center gap-1.5">
+          <li className="flex max-w-full">
+            <Badge size={badgeSize}>
+              <MapPin size={compact ? 10 : 11} className="shrink-0" aria-hidden="true" />
               <span className="truncate">{bean.origin}</span>
             </Badge>
           </li>
-          <li>
-            <Badge tone="muted">{bean.process}</Badge>
+          <li className="flex">
+            <Badge tone="muted" size={badgeSize}>
+              {bean.process}
+            </Badge>
           </li>
-          <li>
-            <Badge>
+          <li className="flex">
+            <Badge size={badgeSize}>
               <RoastScale level={bean.roast_level} />
               {bean.roast_level}
             </Badge>
@@ -84,30 +87,32 @@ export function BeanCard({ bean }: Props) {
         </ul>
 
         {bean.flavor_notes.length > 0 && (
-          <ul className="flex flex-wrap gap-1.5">
+          <ul className="flex flex-wrap items-center gap-1.5">
             {bean.flavor_notes.map((note, i) => (
-              <li key={`${note}-${i}`}>
-                <FlavorTag note={note} />
+              <li key={`${note}-${i}`} className="flex">
+                <FlavorTag note={note} size={compact ? 'xs' : 'sm'} />
               </li>
             ))}
           </ul>
         )}
 
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-stone-200 pt-3">
-          <div>
-            <p className="text-[15px] font-semibold tabular-nums">
+        <div
+          className={`mt-auto flex items-end justify-between gap-2 border-t border-stone-200 font-mono ${
+            compact ? 'pt-2.5' : 'pt-4'
+          }`}
+        >
+          <div className="min-w-0">
+            <p className={`font-medium tabular-nums ${compact ? 'text-[13px]' : 'text-[15px]'} ${soldOut ? 'line-through' : ''}`}>
               {formatKRW(bean.price)}
               <span className="font-normal text-stone-500"> / {formatWeight(bean.weight_g)}</span>
             </p>
             {per100 !== null && (
-              <p className="text-xs text-stone-500 tabular-nums">100g당 {formatKRW(per100)}</p>
+              <p className={`mt-0.5 text-stone-500 tabular-nums ${compact ? 'text-[11px]' : 'text-xs'}`}>
+                100g당 {formatKRW(per100)}
+              </p>
             )}
           </div>
-          {!bean.is_available && (
-            <span className="rounded-sm border border-stone-300 px-2 py-0.5 text-xs font-medium text-stone-600">
-              품절
-            </span>
-          )}
+          <WishlistButton beanId={bean.id} beanName={bean.name} />
         </div>
       </div>
     </article>

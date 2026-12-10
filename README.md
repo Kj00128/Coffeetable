@@ -58,3 +58,33 @@ src/
 - **사진 확인**: 목업 원두의 `image_url`에 이미지 주소를 넣으면 사진 카드가 표시됩니다.
 - 앱 이름(`Bean Index`)은 임시입니다. `src/constants.ts`와 `index.html`의 title을 바꾸면 됩니다.
 - Supabase 조회는 기본 1,000행까지입니다. 원두가 그보다 많아지면 페이지네이션이 필요합니다.
+
+## 칼럼 (articles)
+
+- 메인 화면은 '이번 달의 칼럼'과 최근 노트를 보여줍니다. 칼럼 목록은 `#/notes`, 본문은 `#/notes/<id>`입니다.
+- Supabase를 연결하면 `articles` 테이블에서 불러옵니다. 테이블 생성 SQL은 `supabase/schema.sql` 맨 아래에 있습니다.
+- `is_featured`를 켠 글 중 가장 최신 글이 '이번 달의 칼럼'이 됩니다. 켠 글이 없으면 가장 최신 글이 올라갑니다.
+- 본문(`body`)은 빈 줄로 문단을 나누고, `## `로 시작하는 줄은 소제목이 됩니다.
+- `is_published`가 false인 글은 사이트에 보이지 않습니다.
+- 샘플 칼럼은 `src/data/mockArticles.ts`에 있습니다.
+
+## 로그인과 마이페이지
+
+- Supabase Auth의 이메일 + 비밀번호 로그인을 씁니다. 화면: `#/login`, `#/signup`, `#/forgot`, `#/reset-password`, `#/my`
+- Supabase 환경변수가 없으면 **샘플 로그인**으로 동작합니다. 아무 이메일로나 로그인되고 이 브라우저에만 저장됩니다.
+- 회원 추가 정보는 `profiles`, 찜은 `wishlists` 테이블에 저장됩니다. 가입하면 트리거가 `profiles` 행을 자동으로 만듭니다.
+- 로그인 전에 찜한 원두는 로그인할 때 계정으로 옮겨집니다. 최근 본 원두는 브라우저에만 저장됩니다.
+
+### Supabase 설정 (실제 로그인 테스트 전에)
+
+1. SQL Editor에서 `supabase/schema.sql`을 실행합니다. (profiles, wishlists, 가입 트리거 포함)
+2. Authentication > URL Configuration
+   - Site URL: 배포 주소 (예: `https://xxx.vercel.app`)
+   - Redirect URLs: `https://xxx.vercel.app/**` 추가 (Codespaces에서 테스트하면 그 미리보기 주소도 추가)
+3. 인증 메일과 재설정 메일의 링크는 **요청한 브라우저에서** 열어야 로그인까지 이어집니다.
+4. Supabase 기본 메일 발송은 시간당 몇 통으로 제한돼 있습니다. 실제 오픈 전에는 Authentication > SMTP에서 메일 서비스를 연결하세요.
+
+### 오픈 전에 채워야 할 것
+
+- 이용약관, 개인정보처리방침 내용 (`src/pages/LegalPage.tsx`)
+- 회원 탈퇴 기능 (사용자 삭제는 서버 권한이 필요해서 Supabase Edge Function으로 만들어야 합니다)
