@@ -122,12 +122,7 @@ export default function App() {
 
         <main className="mx-auto max-w-6xl px-4 sm:px-8 lg:px-12">
           {route.name === 'home' && (
-            <HomePage
-              notes={notes}
-              beanCount={catalog.beans.length}
-              roasteryCount={catalog.roasteries.length}
-              catalogLoading={catalog.status === 'loading'}
-            />
+            <HomePage notes={notes} />
           )}
 
           {route.name === 'beans' && <BeansPage catalog={catalog} explorer={explorer} />}

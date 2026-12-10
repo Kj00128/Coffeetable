@@ -1,4 +1,5 @@
-import { ArrowRight, BookOpen, Coffee, Store } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowDown, ArrowRight, BookOpen, Coffee, Store } from 'lucide-react';
 import { ArticleRow } from '../components/ArticleRow';
 import { CoverImage } from '../components/CoverImage';
 import { ErrorBox } from '../components/ErrorBox';
@@ -8,9 +9,6 @@ import { formatDate } from '../lib/format';
 
 interface Props {
   notes: ReturnType<typeof useArticles>;
-  beanCount: number;
-  roasteryCount: number;
-  catalogLoading: boolean;
 }
 
 const SECTIONS = [
@@ -47,22 +45,41 @@ function issueLabel(date: string) {
 }
 
 /** 메인: 소개 + 섹션 바로가기, 그 아래로 이번 달의 칼럼과 최근 노트 */
-export function HomePage({ notes, beanCount, roasteryCount, catalogLoading }: Props) {
+export function HomePage({ notes }: Props) {
+  // '더 보기'는 조금이라도 내려가거나 누르면 사라집니다.
+  const [hintVisible, setHintVisible] = useState(true);
+  useEffect(() => {
+    const onScroll = () => setHintVisible(window.scrollY < 80);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const { status, articles, featured } = notes;
   const recent = articles.filter((a) => a.id !== featured?.id).slice(0, 3);
 
   return (
     <>
-      {/* 소개 */}
-      <section className="grid gap-10 pb-14 pt-10 sm:pt-16 xl:grid-cols-[minmax(0,1fr)_17rem] xl:items-end">
-        <div>
+      {/*
+        소개: 첫 화면을 꽉 채워서, 아래 내용은 스크롤해야 보이게.
+        넓은 화면에서는 사진과 '더 보기'를 소개 칸 기준으로 고정 배치해서,
+        글자 길이가 바뀌어도 사진과 '더 보기' 위치는 움직이지 않습니다.
+      */}
+      <section className="relative flex min-h-[calc(100svh-5rem)] flex-col justify-center pb-20 pt-6 lg:pb-16">
+        {/* 넓은 화면: 오른쪽에 경계가 드러나는 사진 (오른쪽 끝까지) */}
+        <div className="absolute -right-12 bottom-[10%] top-[6%] hidden w-[44%] lg:block">
+          <img src="/images/home-hero.jpg" alt="커피나무에 열린 커피 체리" className="h-full w-full object-cover" />
+        </div>
+
+        {/* 글자 칸: 넓은 화면에서는 사진과 겹치지 않는 왼쪽 52% 안에서만 */}
+        <div className="relative lg:max-w-[52%]">
           <p className="eyebrow">Specialty Coffee Index</p>
-          <h1 className="display mt-5 text-[2.1rem] leading-[1.35] sm:text-[3.25rem]">
-            국내 스페셜티 커피,
-            <br />
-            원두부터 레시피까지
+          {/* 제목은 화면 폭에 맞춰 크기가 바뀌고, 항상 두 줄로 유지됩니다 */}
+          <h1 className="display mt-5 text-[clamp(1.6rem,7vw,2.6rem)] leading-[1.35] sm:text-[3rem] lg:text-[clamp(1.9rem,2.9vw,3.1rem)]">
+            <span className="block whitespace-nowrap">국내 스페셜티 커피,</span>
+            <span className="block whitespace-nowrap">원두부터 레시피까지</span>
           </h1>
-          <p className="mt-7 max-w-2xl text-[17px] leading-[1.95] text-stone-700 sm:text-lg">
+          <p className="mt-7 max-w-xl text-[17px] leading-[1.95] text-stone-700 sm:text-lg">
             여러 로스터리의 원두를 한곳에서 비교하고, 로스터리와 카페를 알아보고, 추출 레시피까지 나눌 수 있는
             공간이에요. 구매는 각 로스터리 공식몰에서 진행됩니다.
           </p>
@@ -75,22 +92,32 @@ export function HomePage({ notes, beanCount, roasteryCount, catalogLoading }: Pr
           </a>
         </div>
 
-        {!catalogLoading && beanCount > 0 && (
-          <dl className="grid grid-cols-2 border border-stone-300 bg-sand/40">
-            <div className="border-r border-stone-300 p-5">
-              <dt className="eyebrow">로스터리</dt>
-              <dd className="mt-3 font-mono text-4xl font-light tabular-nums">{roasteryCount}</dd>
-            </div>
-            <div className="p-5">
-              <dt className="eyebrow">원두</dt>
-              <dd className="mt-3 font-mono text-4xl font-light tabular-nums">{beanCount}</dd>
-            </div>
-          </dl>
+        {/* 좁은 화면: 글자 아래에 사진 */}
+        <img
+          src="/images/home-hero.jpg"
+          alt=""
+          aria-hidden="true"
+          className="mt-10 aspect-[16/10] w-full object-cover lg:hidden"
+        />
+
+        {/* '더 보기'는 소개 칸 맨 아래에 고정 */}
+        {hintVisible && (
+          <button
+            type="button"
+            onClick={() => {
+              setHintVisible(false);
+              document.getElementById('home-sections')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+            className="absolute bottom-6 left-0 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-stone-500/70 hover:text-ink"
+          >
+            <ArrowDown size={11} strokeWidth={1.5} aria-hidden="true" />
+            더 보기
+          </button>
         )}
       </section>
 
       {/* 섹션 바로가기 */}
-      <section aria-label="둘러보기" className="pb-20">
+      <section id="home-sections" aria-label="둘러보기" className="scroll-mt-8 pb-20 pt-10">
         <ul className="grid gap-5 md:grid-cols-3">
           {SECTIONS.map(({ href, label, title, description, Icon, ready }) => (
             <li key={href} className="flex">

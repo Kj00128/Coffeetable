@@ -12,21 +12,14 @@ import {
 } from '../hooks/useRoute';
 import { UtilityLinks } from './UtilityLinks';
 
+/** 메뉴 묶음. 묶음 사이에는 한 칸 띄어서 보여줍니다. */
 const NAV_GROUPS = [
-  {
-    label: '탐색',
-    items: [
-      { key: 'beans', label: '원두', href: BEANS_HREF },
-      { key: 'roasteries', label: '로스터리', href: ROASTERIES_HREF },
-    ],
-  },
-  {
-    label: '읽을거리',
-    items: [
-      { key: 'notes', label: '칼럼', href: NOTES_HREF },
-      { key: 'recipes', label: '레시피', href: RECIPES_HREF, soon: true },
-    ],
-  },
+  [
+    { key: 'beans', label: '원두', href: BEANS_HREF },
+    { key: 'roasteries', label: '로스터리', href: ROASTERIES_HREF },
+    { key: 'recipes', label: '레시피', href: RECIPES_HREF, soon: true },
+  ],
+  [{ key: 'notes', label: '칼럼', href: NOTES_HREF }],
 ] as const;
 
 function Wordmark() {
@@ -43,11 +36,10 @@ function NavList({ route, sampleNotice }: { route: Route; sampleNotice: boolean 
 
   return (
     <nav aria-label="주요 메뉴" className="space-y-9">
-      {NAV_GROUPS.map((group) => (
-        <div key={group.label}>
-          <p className="eyebrow font-semibold text-ink">{group.label}</p>
-          <ul className="mt-3 space-y-1.5 pl-3">
-            {group.items.map((item) => {
+      {NAV_GROUPS.map((group, i) => (
+        <div key={i}>
+          <ul className="space-y-1.5">
+            {group.map((item) => {
               const active = section === item.key;
               return (
                 <li key={item.key}>
