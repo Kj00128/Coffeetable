@@ -48,6 +48,12 @@ function issueLabel(date: string) {
 export function HomePage({ notes }: Props) {
   // '더 보기'는 조금이라도 내려가거나 누르면 사라집니다.
   const [hintVisible, setHintVisible] = useState(true);
+  // 홈에서만 '한 화면씩' 스크롤이 맞춰지도록 (프레젠테이션 넘기듯)
+  useEffect(() => {
+    document.documentElement.classList.add('home-snap');
+    return () => document.documentElement.classList.remove('home-snap');
+  }, []);
+
   useEffect(() => {
     const onScroll = () => setHintVisible(window.scrollY < 80);
     onScroll();
@@ -65,7 +71,7 @@ export function HomePage({ notes }: Props) {
         넓은 화면에서는 사진과 '더 보기'를 소개 칸 기준으로 고정 배치해서,
         글자 길이가 바뀌어도 사진과 '더 보기' 위치는 움직이지 않습니다.
       */}
-      <section className="relative flex min-h-[calc(100svh-5rem)] flex-col justify-center pb-20 pt-6 lg:pb-16">
+      <section className="snap-section relative flex min-h-[calc(100svh-5rem)] flex-col justify-center pb-20 pt-6 lg:pb-16">
         {/* 넓은 화면: 오른쪽에 경계가 드러나는 사진 (오른쪽 끝까지) */}
         <div className="absolute -right-12 bottom-[10%] top-[6%] hidden w-[44%] lg:block">
           <img src="/images/home-hero.jpg" alt="커피나무에 열린 커피 체리" className="h-full w-full object-cover" />
@@ -116,8 +122,12 @@ export function HomePage({ notes }: Props) {
         )}
       </section>
 
-      {/* 섹션 바로가기 */}
-      <section id="home-sections" aria-label="둘러보기" className="scroll-mt-8 pb-20 pt-10">
+      {/* 섹션 바로가기: 화면 하나를 꽉 채우고 가운데 정렬 (어떤 화면 비율이든 다음 칸이 비치지 않게) */}
+      <section
+        id="home-sections"
+        aria-label="둘러보기"
+        className="snap-section flex min-h-[100svh] flex-col justify-center py-16"
+      >
         <ul className="grid gap-5 md:grid-cols-3">
           {SECTIONS.map(({ href, label, title, description, Icon, ready }) => (
             <li key={href} className="flex">
@@ -149,7 +159,11 @@ export function HomePage({ notes }: Props) {
       </section>
 
       {/* 칼럼 (예전 원두 미리보기 자리) */}
-      <section className="border-t border-ink pb-16 pt-12" aria-labelledby="featured-heading">
+      <section
+        className="snap-section flex min-h-[100svh] flex-col justify-center py-16"
+        aria-labelledby="featured-heading"
+      >
+        <div className="border-t border-ink pt-12">
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="eyebrow">{featured ? issueLabel(featured.published_at) : 'Notes'}</p>
@@ -220,6 +234,7 @@ export function HomePage({ notes }: Props) {
             ))}
           </div>
         )}
+        </div>
       </section>
     </>
   );

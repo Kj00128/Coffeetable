@@ -40,3 +40,12 @@
     @apply text-accent-ink underline decoration-1 underline-offset-4 hover:text-ink;
   }
 }
+
+/* 홈: 소개 / 바로가기 / 칼럼이 한 화면씩 넘어가듯 맞춰지게.
+   proximity 라서 가까이 갔을 때만 맞춰 주고, 화면보다 긴 칸은 자유롭게 스크롤됩니다. */
+html.home-snap {
+  scroll-snap-type: y proximity;
+}
+.snap-section {
+  scroll-snap-align: start;
+}
