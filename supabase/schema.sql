@@ -160,3 +160,19 @@ create policy "Own wishlist insert" on public.wishlists
 drop policy if exists "Own wishlist delete" on public.wishlists;
 create policy "Own wishlist delete" on public.wishlists
   for delete to authenticated using ((select auth.uid()) = user_id);
+
+-- =====================================================================
+-- Data API 접근 권한 (grant)
+-- 2026년부터 새로 만든 표는 사이트(Data API)에서 자동으로 보이지 않습니다.
+-- 아래처럼 필요한 권한만 명시적으로 열어 줍니다. 실제로 누가 어떤 행을
+-- 볼 수 있는지는 위의 RLS 정책이 한 번 더 걸러 냅니다.
+-- =====================================================================
+
+-- 원두, 로스터리, 칼럼: 누구나 읽기만
+grant select on public.roasteries, public.beans, public.articles to anon, authenticated;
+
+-- 회원 프로필: 로그인한 회원이 본인 것만 읽기·만들기·수정 (RLS로 본인 행만)
+grant select, insert, update on public.profiles to authenticated;
+
+-- 찜: 로그인한 회원이 본인 것만 읽기·추가·삭제 (RLS로 본인 행만)
+grant select, insert, delete on public.wishlists to authenticated;

@@ -1,7 +1,8 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
 const url = import.meta.env.VITE_SUPABASE_URL?.trim();
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
+// Supabase 의 Connect 창은 PUBLISHABLE_KEY 라는 이름을 쓰고, 예전 안내는 ANON_KEY 를 씁니다. 둘 다 받습니다.
+const anonKey = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY)?.trim();
 
 /** .env 에 실제 URL과 키가 들어 있을 때만 true (빈 값, 예시 문자열이면 false) */
 export const isSupabaseConfigured = Boolean(url && anonKey && /^https?:\/\//.test(url));

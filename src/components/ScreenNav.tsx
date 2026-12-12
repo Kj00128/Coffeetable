@@ -38,24 +38,24 @@ export function ScreenNav({ ids }: { ids: string[] }) {
     document.getElementById(ids[target])?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   };
 
-  const button =
-    'flex h-8 w-8 items-center justify-center text-stone-600 transition-colors hover:text-ink disabled:pointer-events-none disabled:opacity-0';
+  const canUp = index > 0;
+  const canDown = index < ids.length - 1;
+  const button = 'flex h-8 w-8 items-center justify-center text-stone-600 transition-colors hover:text-ink';
 
+  // 갈 수 없는 방향의 버튼은 아예 그리지 않아서, 빈 칸이 남지 않게 합니다.
   return (
     <div className="screen-nav-zone">
-      <nav aria-label="홈 화면 이동" className="screen-nav flex flex-col border border-stone-300 bg-paper/90">
-        <button type="button" onClick={() => go(-1)} disabled={index === 0} aria-label="이전 화면" className={button}>
-          <ChevronUp size={18} strokeWidth={1.25} aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          onClick={() => go(1)}
-          disabled={index === ids.length - 1}
-          aria-label="다음 화면"
-          className={button}
-        >
-          <ChevronDown size={18} strokeWidth={1.25} aria-hidden="true" />
-        </button>
+      <nav aria-label="홈 화면 이동" className="screen-nav flex flex-col divide-y divide-stone-300 border border-stone-300 bg-paper/90">
+        {canUp && (
+          <button type="button" onClick={() => go(-1)} aria-label="이전 화면" className={button}>
+            <ChevronUp size={18} strokeWidth={1.25} aria-hidden="true" />
+          </button>
+        )}
+        {canDown && (
+          <button type="button" onClick={() => go(1)} aria-label="다음 화면" className={button}>
+            <ChevronDown size={18} strokeWidth={1.25} aria-hidden="true" />
+          </button>
+        )}
       </nav>
     </div>
   );
