@@ -61,8 +61,16 @@ export function HomePage({ notes }: Props) {
       */}
       <section id="home-intro" className="home-screen relative flex flex-col justify-center pb-16 pt-6">
         {/* 넓은 화면: 오른쪽에 경계가 드러나는 사진 (오른쪽 끝까지) */}
-        <div className="absolute -right-12 bottom-[10%] top-[6%] hidden w-[44%] lg:block">
-          <img src="/images/home-hero.jpg" alt="커피나무에 열린 커피 체리" className="h-full w-full object-cover" />
+        {/* 크기는 가로 폭으로만 정해지고(세로 3:4) 세로 가운데에 놓여서, 스크롤 중 화면 높이가 바뀌어도 확대되지 않습니다 */}
+        <div className="hero-photo absolute -right-12 top-1/2 hidden w-[44%] -translate-y-1/2 lg:block">
+          <img
+            src="/images/home-hero.jpg"
+            alt="커피나무에 열린 커피 체리"
+            width={1279}
+            height={875}
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
         </div>
 
         {/* 글자 칸: 넓은 화면에서는 사진과 겹치지 않는 왼쪽 52% 안에서만 */}
@@ -91,6 +99,9 @@ export function HomePage({ notes }: Props) {
           src="/images/home-hero.jpg"
           alt=""
           aria-hidden="true"
+          width={1279}
+          height={875}
+          decoding="async"
           className="mt-10 aspect-[16/10] w-full object-cover lg:hidden"
         />
 

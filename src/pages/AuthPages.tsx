@@ -7,6 +7,7 @@ import {
   PrimaryButton,
   inputClass,
 } from '../components/FormControls';
+import { SIGNUP_OPEN } from '../config';
 import { PASSWORD_MIN, useAuth } from '../hooks/useAuth';
 import {
   FORGOT_HREF,
@@ -132,7 +133,29 @@ export function LoginPage() {
 
 /* ---------- 회원가입 ---------- */
 
+/** 회원가입을 닫아 두었을 때 (src/config.ts 의 SIGNUP_OPEN) */
+function SignupClosed() {
+  return (
+    <AuthShell eyebrow="Sign up" title="회원가입 준비 중">
+      <p className="text-[17px] leading-[1.9] text-stone-700">
+        지금은 사이트를 준비하고 있어서 회원가입을 잠시 받지 않고 있어요. 원두와 로스터리, 칼럼은 로그인 없이 둘러볼 수
+        있어요.
+      </p>
+      <SmallLinks>
+        <a href={LOGIN_HREF} className="text-stone-600 hover:text-ink">
+          로그인
+        </a>
+      </SmallLinks>
+    </AuthShell>
+  );
+}
+
 export function SignupPage() {
+  if (!SIGNUP_OPEN) return <SignupClosed />;
+  return <SignupForm />;
+}
+
+function SignupForm() {
   const { status, signUp } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
