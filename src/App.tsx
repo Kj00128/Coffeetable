@@ -116,7 +116,7 @@ export default function App() {
 
       <div className="min-w-0 flex-1">
         {/* 넓은 화면: 오른쪽 위 마이페이지·장바구니 (좁은 화면에서는 상단 바에 있음) */}
-        <div className="hidden justify-end px-12 pt-6 lg:flex">
+        <div className="sticky top-0 z-30 hidden h-16 items-center justify-end bg-paper/95 px-12 lg:flex">
           <UtilityLinks route={route} />
         </div>
 

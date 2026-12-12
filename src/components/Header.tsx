@@ -105,8 +105,8 @@ export function Header({ route, sampleNotice }: Props) {
       </aside>
 
       {/* 좁은 화면: 상단 바 */}
-      <div className="border-b border-stone-300 lg:hidden">
-        <div className="flex items-center justify-between px-4 py-4 sm:px-8">
+      <div className="sticky top-0 z-30 border-b border-stone-300 bg-paper lg:hidden">
+        <div className="flex h-[4.5rem] items-center justify-between px-4 sm:px-8">
           <Wordmark />
           <div className="flex items-center gap-1">
           <UtilityLinks route={route} />
@@ -123,7 +123,7 @@ export function Header({ route, sampleNotice }: Props) {
           </div>
         </div>
         {open && (
-          <div id="mobile-nav" className="border-t border-stone-300 px-4 pb-8 pt-6 sm:px-8">
+          <div id="mobile-nav" className="max-h-[calc(100svh-4.5rem)] overflow-y-auto border-t border-stone-300 px-4 pb-8 pt-6 sm:px-8">
             <NavList route={route} sampleNotice={sampleNotice} />
           </div>
         )}

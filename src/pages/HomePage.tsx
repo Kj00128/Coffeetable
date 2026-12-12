@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowRight, BookOpen, Coffee, Store } from 'lucide-react';
+import { ArrowRight, BookOpen, Coffee, Store } from 'lucide-react';
 import { ArticleRow } from '../components/ArticleRow';
 import { CoverImage } from '../components/CoverImage';
 import { ErrorBox } from '../components/ErrorBox';
+import { ScreenNav } from '../components/ScreenNav';
 import type { useArticles } from '../hooks/useArticles';
 import { BEANS_HREF, NOTES_HREF, RECIPES_HREF, ROASTERIES_HREF, noteHref } from '../hooks/useRoute';
 import { formatDate } from '../lib/format';
@@ -44,23 +44,11 @@ function issueLabel(date: string) {
   return year && month ? `Vol. ${year}.${month}` : '';
 }
 
+/** 홈의 세 화면. 화살표 버튼이 이 순서로 오갑니다. */
+const SCREEN_IDS = ['home-intro', 'home-sections', 'home-notes'];
+
 /** 메인: 소개 + 섹션 바로가기, 그 아래로 이번 달의 칼럼과 최근 노트 */
 export function HomePage({ notes }: Props) {
-  // '더 보기'는 조금이라도 내려가거나 누르면 사라집니다.
-  const [hintVisible, setHintVisible] = useState(true);
-  // 홈에서만 '한 화면씩' 스크롤이 맞춰지도록 (프레젠테이션 넘기듯)
-  useEffect(() => {
-    document.documentElement.classList.add('home-snap');
-    return () => document.documentElement.classList.remove('home-snap');
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => setHintVisible(window.scrollY < 80);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   const { status, articles, featured } = notes;
   const recent = articles.filter((a) => a.id !== featured?.id).slice(0, 3);
 
@@ -68,10 +56,10 @@ export function HomePage({ notes }: Props) {
     <>
       {/*
         소개: 첫 화면을 꽉 채워서, 아래 내용은 스크롤해야 보이게.
-        넓은 화면에서는 사진과 '더 보기'를 소개 칸 기준으로 고정 배치해서,
-        글자 길이가 바뀌어도 사진과 '더 보기' 위치는 움직이지 않습니다.
+        넓은 화면에서는 사진을 소개 칸 기준으로 고정 배치해서,
+        글자 길이가 바뀌어도 사진 위치는 움직이지 않습니다.
       */}
-      <section className="snap-section relative flex min-h-[calc(100svh-5rem)] flex-col justify-center pb-20 pt-6 lg:pb-16">
+      <section id="home-intro" className="home-screen relative flex flex-col justify-center pb-16 pt-6">
         {/* 넓은 화면: 오른쪽에 경계가 드러나는 사진 (오른쪽 끝까지) */}
         <div className="absolute -right-12 bottom-[10%] top-[6%] hidden w-[44%] lg:block">
           <img src="/images/home-hero.jpg" alt="커피나무에 열린 커피 체리" className="h-full w-full object-cover" />
@@ -106,27 +94,13 @@ export function HomePage({ notes }: Props) {
           className="mt-10 aspect-[16/10] w-full object-cover lg:hidden"
         />
 
-        {/* '더 보기'는 소개 칸 맨 아래에 고정 */}
-        {hintVisible && (
-          <button
-            type="button"
-            onClick={() => {
-              setHintVisible(false);
-              document.getElementById('home-sections')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }}
-            className="absolute bottom-6 left-0 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-stone-500/70 hover:text-ink"
-          >
-            <ArrowDown size={11} strokeWidth={1.5} aria-hidden="true" />
-            더 보기
-          </button>
-        )}
       </section>
 
       {/* 섹션 바로가기: 화면 하나를 꽉 채우고 가운데 정렬 (어떤 화면 비율이든 다음 칸이 비치지 않게) */}
       <section
         id="home-sections"
         aria-label="둘러보기"
-        className="snap-section flex min-h-[100svh] flex-col justify-center py-16"
+        className="home-screen flex flex-col justify-center py-16"
       >
         <ul className="grid gap-5 md:grid-cols-3">
           {SECTIONS.map(({ href, label, title, description, Icon, ready }) => (
@@ -160,7 +134,8 @@ export function HomePage({ notes }: Props) {
 
       {/* 칼럼 (예전 원두 미리보기 자리) */}
       <section
-        className="snap-section flex min-h-[100svh] flex-col justify-center py-16"
+        id="home-notes"
+        className="home-screen flex flex-col justify-center py-16"
         aria-labelledby="featured-heading"
       >
         <div className="border-t border-ink pt-12">
@@ -236,6 +211,8 @@ export function HomePage({ notes }: Props) {
         )}
         </div>
       </section>
+
+      <ScreenNav ids={SCREEN_IDS} />
     </>
   );
 }

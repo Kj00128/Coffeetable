@@ -41,11 +41,60 @@
   }
 }
 
-/* 홈: 소개 / 바로가기 / 칼럼이 한 화면씩 넘어가듯 맞춰지게.
-   proximity 라서 가까이 갔을 때만 맞춰 주고, 화면보다 긴 칸은 자유롭게 스크롤됩니다. */
-html.home-snap {
-  scroll-snap-type: y proximity;
+/* 위쪽 고정 바 높이 (좁은 화면: 로고 바 / 넓은 화면: 마이페이지·장바구니 줄) */
+:root {
+  --bar-h: 4.5rem;
 }
-.snap-section {
-  scroll-snap-align: start;
+@media (min-width: 1024px) {
+  :root {
+    --bar-h: 4rem;
+  }
+}
+
+/* 홈의 한 '화면': 고정 바 아래를 정확히 한 화면만큼 채웁니다. (어떤 모니터 비율이든 동일)
+   내용이 화면보다 길면 잘리지 않고 그만큼 길어집니다. */
+.home-screen {
+  min-height: calc(100vh - var(--bar-h));
+  min-height: calc(100svh - var(--bar-h));
+  scroll-margin-top: var(--bar-h);
+}
+
+/* 화면 이동 꺾쇠 버튼
+   - 태블릿·휴대폰: 오른쪽 아래 구석에 작고 흐리게
+   - 마우스 기기: 오른쪽 가장자리 가운데, 마우스를 가까이 가져가면 나타남 */
+.screen-nav-zone {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 1.25rem;
+  z-index: 20;
+}
+.screen-nav {
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .screen-nav-zone {
+    right: 0;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 5rem;
+    height: 14rem;
+    padding-right: 1rem;
+  }
+  .screen-nav {
+    opacity: 0;
+  }
+  .screen-nav-zone:hover .screen-nav,
+  .screen-nav:focus-within {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen-nav {
+    transition: none;
+  }
 }
