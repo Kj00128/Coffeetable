@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { BeanCard } from '../components/BeanCard';
+import { MiniBeanCard } from '../components/MiniBeanCard';
 import { AccountSection, LoginButtons } from '../components/account/AccountShared';
 import { DemoNotice, SecondaryButton } from '../components/FormControls';
 import { PageHeading } from '../components/PageHeading';
@@ -63,10 +63,10 @@ function WishlistGrid({ beans, loading }: Props) {
           </a>
         </div>
       ) : (
-        <ul className="grid gap-5 sm:grid-cols-2 2xl:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
           {saved.map((bean) => (
             <li key={bean.id} className="flex">
-              <BeanCard bean={bean} />
+              <MiniBeanCard bean={bean} />
             </li>
           ))}
         </ul>

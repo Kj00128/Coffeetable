@@ -78,9 +78,9 @@ export function RoasteriesPage({ catalog, view }: Props) {
       />
 
       {catalog.status === 'loading' && (
-        <div className="grid gap-5 sm:grid-cols-2 2xl:grid-cols-3" aria-busy="true" aria-label="로스터리를 불러오는 중">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-4" aria-busy="true" aria-label="로스터리를 불러오는 중">
           {Array.from({ length: 3 }, (_, i) => (
-            <div key={i} className="h-56 bg-sand/50" />
+            <div key={i} className="h-40 bg-sand/50" />
           ))}
         </div>
       )}
@@ -98,7 +98,7 @@ export function RoasteriesPage({ catalog, view }: Props) {
           <p className="eyebrow mb-6 border-b border-ink pb-3" aria-live="polite">
             로스터리 <span className="text-ink">{roasteries.length}</span>곳
           </p>
-          <ul className="grid gap-5 sm:grid-cols-2 2xl:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-4">
             {roasteries.map((r) => (
               <li key={r.id} className="flex">
                 <RoasteryCard roastery={r} beanCount={beanCounts.get(r.id) ?? 0} />

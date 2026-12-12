@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Grid3x3, LayoutGrid, SlidersHorizontal } from 'lucide-react';
+import { Grid2x2, Grid3x3, SlidersHorizontal, Square } from 'lucide-react';
 import { BeanCard } from '../components/BeanCard';
+import { MiniBeanCard } from '../components/MiniBeanCard';
 import { ErrorBox } from '../components/ErrorBox';
 import { FilterPanel } from '../components/FilterPanel';
 import { PageHeading } from '../components/PageHeading';
@@ -14,27 +15,30 @@ interface Props {
   explorer: ReturnType<typeof useBeanExplorer>;
 }
 
-type CardSize = 'large' | 'small';
+type CardSize = 'large' | 'medium' | 'small';
 
-/** 카드 크기 선택은 이 브라우저에 기억해 둡니다. */
-const CARD_SIZE_KEY = 'bean-index:bean-card-size';
+/** 카드 크기 선택은 이 브라우저에 기억해 둡니다. 기본은 중간. */
+const CARD_SIZE_KEY = 'bean-index:bean-card-size-v2';
 
 function loadCardSize(): CardSize {
   try {
-    return window.localStorage.getItem(CARD_SIZE_KEY) === 'small' ? 'small' : 'large';
+    const saved = window.localStorage.getItem(CARD_SIZE_KEY);
+    return saved === 'large' || saved === 'small' ? saved : 'medium';
   } catch {
-    return 'large';
+    return 'medium';
   }
 }
 
 const GRID_CLASS: Record<CardSize, string> = {
   large: 'grid gap-5 sm:grid-cols-2 2xl:grid-cols-3',
-  small: 'grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-4',
+  medium: 'grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-4',
+  small: 'grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6',
 };
 
 function CardSizeToggle({ value, onChange }: { value: CardSize; onChange: (v: CardSize) => void }) {
   const items = [
-    { key: 'large', label: '크게 보기', Icon: LayoutGrid },
+    { key: 'large', label: '크게 보기', Icon: Square },
+    { key: 'medium', label: '보통으로 보기', Icon: Grid2x2 },
     { key: 'small', label: '작게 보기', Icon: Grid3x3 },
   ] as const;
 
@@ -144,7 +148,11 @@ export function BeansPage({ catalog, explorer }: Props) {
               <ul className={GRID_CLASS[cardSize]}>
                 {explorer.results.map((bean) => (
                   <li key={bean.id} className="flex">
-                    <BeanCard bean={bean} compact={cardSize === 'small'} />
+                    {cardSize === 'small' ? (
+                      <MiniBeanCard bean={bean} />
+                    ) : (
+                      <BeanCard bean={bean} compact={cardSize === 'medium'} />
+                    )}
                   </li>
                 ))}
               </ul>

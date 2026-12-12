@@ -13,29 +13,29 @@ export function RoasteryCard({ roastery, beanCount }: Props) {
   const hasLogo = Boolean(roastery.logo_url) && !logoFailed;
 
   return (
-    <article className="group relative flex w-full flex-col border border-stone-300 bg-paper p-6 transition-colors hover:border-ink has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent">
-      <p className="eyebrow">{roastery.region}</p>
+    <article className="group relative flex w-full flex-col border border-stone-300 bg-paper p-3.5 transition-colors hover:border-ink has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent">
+      <p className="eyebrow text-[10px] tracking-[0.16em]">{roastery.region}</p>
 
-      <div className="mt-3 flex items-center gap-3">
+      <div className="mt-2 flex items-center gap-2.5">
         {hasLogo && (
           <img
             src={roastery.logo_url as string}
             alt=""
             loading="lazy"
             onError={() => setLogoFailed(true)}
-            className="h-10 w-10 shrink-0 object-contain"
+            className="h-8 w-8 shrink-0 object-contain"
           />
         )}
-        <h3 className="text-[22px] leading-snug">
+        <h3 className="text-[16px] leading-snug">
           <a href={roasteryHref(roastery.id)} className="outline-none after:absolute after:inset-0 group-hover:text-accent-ink">
             {roastery.name}
           </a>
         </h3>
       </div>
 
-      <p className="mt-4 flex-1 text-[15px] leading-[1.85] text-stone-700">{roastery.description}</p>
+      <p className="mt-2 line-clamp-3 flex-1 text-[13px] leading-[1.75] text-stone-700">{roastery.description}</p>
 
-      <p className="mt-6 border-t border-stone-200 pt-4 font-mono text-xs uppercase tracking-[0.16em] text-stone-600">
+      <p className="mt-3 border-t border-stone-200 pt-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-stone-600">
         원두 <span className="tabular-nums text-ink">{beanCount}</span>종
       </p>
     </article>

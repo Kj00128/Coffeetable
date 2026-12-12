@@ -36,10 +36,10 @@ function Recommendations({ beans, loading }: Props) {
     );
   }
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 2xl:grid-cols-3">
+    <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-4">
       {recommended.map((bean) => (
         <li key={bean.id} className="flex">
-          <BeanCard bean={bean} />
+          <BeanCard bean={bean} compact />
         </li>
       ))}
     </ul>

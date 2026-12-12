@@ -58,7 +58,9 @@ function toKoreanError(error: { code?: string; message?: string } | null | undef
     return '비밀번호가 너무 쉬워요. 8자 이상으로 다른 조합을 써 주세요.';
   if (code === 'same_password') return '지금 쓰는 비밀번호와 다른 비밀번호를 입력해 주세요.';
   if (code.startsWith('over_') || message.includes('rate limit'))
-    return '요청이 너무 많아요. 잠시 후 다시 시도해 주세요.';
+    return '메일 발송 한도를 넘었어요. 한 시간쯤 뒤에 다시 시도해 주세요.';
+  if (message.includes('not authorized') || code === 'email_address_not_authorized')
+    return '이 이메일 주소로는 아직 메일을 보낼 수 없어요. (테스트 기간에는 운영자 이메일로만 가입할 수 있어요)';
   if (code === 'email_address_invalid' || message.includes('invalid format')) return '이메일 주소 형식을 확인해 주세요.';
   return '문제가 생겼어요. 잠시 후 다시 시도해 주세요.';
 }
