@@ -58,11 +58,11 @@ export function NoteDetailPage({ article, others }: Props) {
       <div className="max-w-2xl border-t border-stone-300 pt-10">
         {blocks.map((block, i) =>
           block.type === 'heading' ? (
-            <h2 key={i} className="mb-4 mt-12 text-xl leading-snug first:mt-0 sm:text-[22px]">
+            <h2 key={i} className="mb-4 mt-12 text-xl leading-snug first:mt-0 sm:text-[1.375rem]">
               {block.text}
             </h2>
           ) : (
-            <p key={i} className="mb-6 whitespace-pre-line text-[17px] leading-[2] text-stone-800">
+            <p key={i} className="mb-6 whitespace-pre-line text-[1.0625rem] leading-[2] text-stone-800">
               {block.text}
             </p>
           ),

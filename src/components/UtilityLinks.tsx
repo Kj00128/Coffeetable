@@ -31,7 +31,7 @@ export function UtilityLinks({ route }: { route: Route }) {
             <Icon size={22} strokeWidth={1.25} aria-hidden="true" />
             {count > 0 && (
               <span
-                className="absolute right-0.5 top-0.5 min-w-[16px] rounded-full bg-accent px-1 text-center font-mono text-[10px] leading-4 text-ink"
+                className="absolute right-0.5 top-0.5 min-w-[1rem] rounded-full bg-accent px-1 text-center font-mono text-[0.625rem] leading-4 text-ink"
                 aria-hidden="true"
               >
                 {count}

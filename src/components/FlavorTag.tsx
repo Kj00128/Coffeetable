@@ -8,7 +8,7 @@ interface Props {
 export function FlavorTag({ note, size = 'sm' }: Props) {
   const theme = getFlavorTheme(note);
   const sizeClass =
-    size === 'md' ? 'h-8 px-3.5 text-sm' : size === 'xs' ? 'h-5 px-2 text-[11px]' : 'h-6 px-2.5 text-xs';
+    size === 'md' ? 'h-8 px-3.5 text-sm' : size === 'xs' ? 'h-5 px-2 text-[0.6875rem]' : 'h-6 px-2.5 text-xs';
 
   return (
     <span

@@ -16,7 +16,7 @@ export function PageHeading({ eyebrow, title, description, aside }: Props) {
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="display mt-4 text-[2rem] leading-tight sm:text-5xl">{title}</h1>
         {description && (
-          <p className="mt-6 text-[17px] leading-[1.9] text-stone-700 sm:text-lg">{description}</p>
+          <p className="mt-6 text-[1.0625rem] leading-[1.9] text-stone-700 sm:text-lg">{description}</p>
         )}
       </div>
       {aside}

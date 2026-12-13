@@ -25,7 +25,7 @@ function FilterGroup({ legend, options, selected, onToggle }: GroupProps) {
               type="button"
               aria-pressed={active}
               onClick={() => onToggle(option.value)}
-              className={`border px-3 py-1.5 font-sans text-[13px] transition-colors ${
+              className={`border px-3 py-1.5 font-sans text-[0.8125rem] transition-colors ${
                 active ? 'border-ink bg-ink text-paper' : 'border-stone-300 bg-paper text-stone-700 hover:border-ink'
               }`}
             >
@@ -61,7 +61,7 @@ export function FilterPanel(props: Props) {
           type="button"
           onClick={props.onReset}
           disabled={props.activeCount === 0}
-          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-stone-700 hover:text-ink disabled:cursor-not-allowed disabled:text-stone-400"
+          className="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-stone-700 hover:text-ink disabled:cursor-not-allowed disabled:text-stone-400"
         >
           <RotateCcw size={12} aria-hidden="true" />
           초기화

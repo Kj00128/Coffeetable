@@ -30,9 +30,9 @@ function loadCardSize(): CardSize {
 }
 
 const GRID_CLASS: Record<CardSize, string> = {
-  large: 'grid gap-5 sm:grid-cols-2 2xl:grid-cols-3',
-  medium: 'grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-4',
-  small: 'grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6',
+  large: 'card-grid cg-lg grid gap-5 sm:grid-cols-2',
+  medium: 'card-grid cg-md grid grid-cols-2 gap-3 md:grid-cols-3',
+  small: 'card-grid cg-sm grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4',
 };
 
 function CardSizeToggle({ value, onChange }: { value: CardSize; onChange: (v: CardSize) => void }) {
@@ -91,7 +91,7 @@ export function BeansPage({ catalog, explorer }: Props) {
       </div>
 
       {catalog.status === 'loading' && (
-        <div className="grid gap-5 sm:grid-cols-2" aria-busy="true" aria-label="원두 목록을 불러오는 중">
+        <div className={GRID_CLASS[cardSize]} aria-busy="true" aria-label="원두 목록을 불러오는 중">
           {Array.from({ length: 4 }, (_, i) => (
             <div key={i} className="h-72 bg-sand/50" />
           ))}
@@ -112,7 +112,7 @@ export function BeansPage({ catalog, explorer }: Props) {
               <SlidersHorizontal size={14} strokeWidth={1.5} aria-hidden="true" />
               필터
               {explorer.activeFilterCount > 0 && (
-                <span className="bg-accent px-1.5 text-[11px] font-semibold text-ink">{explorer.activeFilterCount}</span>
+                <span className="bg-accent px-1.5 text-[0.6875rem] font-semibold text-ink">{explorer.activeFilterCount}</span>
               )}
             </button>
 

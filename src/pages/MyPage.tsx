@@ -63,7 +63,7 @@ function WishlistGrid({ beans, loading }: Props) {
           </a>
         </div>
       ) : (
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+        <ul className="card-grid cg-sm grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
           {saved.map((bean) => (
             <li key={bean.id} className="flex">
               <MiniBeanCard bean={bean} />
@@ -85,7 +85,7 @@ function TasteSummary({ profile }: { profile: Profile | null }) {
   if (!hasTaste(profile) && profile.brew_methods.length === 0) {
     return (
       <>
-        <p className="max-w-2xl text-[16px] leading-[1.9] text-stone-700">
+        <p className="max-w-2xl text-[1rem] leading-[1.9] text-stone-700">
           좋아하는 배전도, 가공 방식, 향을 골라 두면 취향에 맞는 원두를 추천해 드려요.
         </p>
         <div className="mt-6">
@@ -108,7 +108,7 @@ function TasteSummary({ profile }: { profile: Profile | null }) {
         {rows.map((r) => (
           <div key={r.label} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-stone-200 py-3 last:border-b-0">
             <dt className="font-sans text-sm text-stone-500">{r.label}</dt>
-            <dd className="text-[16px]">{r.values.join(', ')}</dd>
+            <dd className="text-[1rem]">{r.values.join(', ')}</dd>
           </div>
         ))}
       </dl>
@@ -133,8 +133,8 @@ function RecentList({ beans, loading }: Props) {
           <li key={bean.id} className="border-b border-stone-200">
             <a href={beanHref(bean.id)} className="group flex items-baseline justify-between gap-4 py-3.5">
               <span className="min-w-0">
-                <span className="eyebrow mr-3 text-[10px]">{bean.roastery.name}</span>
-                <span className="text-[17px] group-hover:text-accent-ink">{bean.name}</span>
+                <span className="eyebrow mr-3 text-[0.625rem]">{bean.roastery.name}</span>
+                <span className="text-[1.0625rem] group-hover:text-accent-ink">{bean.name}</span>
               </span>
               <span className="shrink-0 font-mono text-xs tabular-nums text-stone-500">{formatKRW(bean.price)}</span>
             </a>
@@ -144,7 +144,7 @@ function RecentList({ beans, loading }: Props) {
       <button
         type="button"
         onClick={clear}
-        className="mt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-stone-500 hover:text-ink"
+        className="mt-4 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-stone-500 hover:text-ink"
       >
         기록 지우기
       </button>
@@ -170,7 +170,7 @@ function InfoSummary() {
         {rows.map((r) => (
           <div key={r.label} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-stone-200 py-3 last:border-b-0">
             <dt className="font-sans text-sm text-stone-500">{r.label}</dt>
-            <dd className="break-all text-[16px]">{r.value}</dd>
+            <dd className="break-all text-[1rem]">{r.value}</dd>
           </div>
         ))}
       </dl>
@@ -261,7 +261,7 @@ export function MyPage(props: Props) {
       </AccountSection>
 
       <AccountSection id="my-orders" label="주문 내역">
-        <p className="max-w-2xl text-[16px] leading-[1.9] text-stone-700">
+        <p className="max-w-2xl text-[1rem] leading-[1.9] text-stone-700">
           아직 주문 내역이 없어요. 사이트에서 바로 주문하는 기능은 준비 중이고, 지금은 각 로스터리 공식몰에서 구매할 수
           있어요.
         </p>

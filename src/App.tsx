@@ -114,13 +114,13 @@ export default function App() {
     <div className="min-h-screen lg:flex">
       <Header route={route} sampleNotice={catalog.source === 'mock'} />
 
-      <div className="min-w-0 flex-1">
+      <div className="content-area min-w-0 flex-1">
         {/* 넓은 화면: 오른쪽 위 마이페이지·장바구니 (좁은 화면에서는 상단 바에 있음) */}
         <div className="sticky top-0 z-30 hidden h-16 items-center justify-end bg-paper/95 px-12 lg:flex">
           <UtilityLinks route={route} />
         </div>
 
-        <main className="mx-auto max-w-6xl px-4 sm:px-8 lg:px-12">
+        <main className="main-wrap mx-auto px-4 sm:px-8 lg:ml-0 lg:px-12">
           {route.name === 'home' && (
             <HomePage notes={notes} />
           )}
@@ -198,11 +198,11 @@ export default function App() {
           )}
         </main>
 
-        <footer className="mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-8 lg:px-12">
-          <p className="border-t border-stone-300 pt-6 font-mono text-[11px] uppercase leading-relaxed tracking-[0.16em] text-stone-500">
+        <footer className="main-wrap mx-auto px-4 pb-10 pt-6 sm:px-8 lg:ml-0 lg:px-12">
+          <p className="border-t border-stone-300 pt-6 font-mono text-[0.6875rem] uppercase leading-relaxed tracking-[0.16em] text-stone-500">
             가격과 재고는 각 로스터리 공식몰 기준이며 수시로 달라질 수 있어요.
           </p>
-          <p className="mt-3 flex gap-5 font-mono text-[11px] uppercase tracking-[0.16em] text-stone-500">
+          <p className="mt-3 flex gap-5 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-stone-500">
             <a href={TERMS_HREF} className="hover:text-ink">
               이용약관
             </a>

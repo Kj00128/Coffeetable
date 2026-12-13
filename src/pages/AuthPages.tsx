@@ -137,7 +137,7 @@ export function LoginPage() {
 function SignupClosed() {
   return (
     <AuthShell eyebrow="Sign up" title="회원가입 준비 중">
-      <p className="text-[17px] leading-[1.9] text-stone-700">
+      <p className="text-[1.0625rem] leading-[1.9] text-stone-700">
         지금은 사이트를 준비하고 있어서 회원가입을 잠시 받지 않고 있어요. 원두와 로스터리, 칼럼은 로그인 없이 둘러볼 수
         있어요.
       </p>
@@ -203,7 +203,7 @@ function SignupForm() {
   if (sentTo) {
     return (
       <AuthShell eyebrow="Sign up" title="메일을 확인해 주세요">
-        <p className="text-[17px] leading-[1.9] text-stone-700">
+        <p className="text-[1.0625rem] leading-[1.9] text-stone-700">
           <span className="font-sans font-semibold text-ink">{sentTo}</span>로 인증 메일을 보냈어요. 메일의 링크를 누르면
           가입이 완료되고 바로 로그인돼요.
         </p>
@@ -343,7 +343,7 @@ export function ForgotPasswordPage() {
         </div>
       ) : (
         <>
-          <p className="mb-8 text-[16px] leading-[1.9] text-stone-700">
+          <p className="mb-8 text-[1rem] leading-[1.9] text-stone-700">
             가입한 이메일을 입력하면 비밀번호를 다시 설정할 수 있는 링크를 보내 드려요.
           </p>
           <form onSubmit={onSubmit} noValidate className="space-y-7">

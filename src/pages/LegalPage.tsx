@@ -16,7 +16,7 @@ export function LegalPage({ kind }: Props) {
     <>
       <PageHeading eyebrow={kind === 'terms' ? 'Terms' : 'Privacy'} title={title} />
       <div className="max-w-2xl border-t border-stone-300 pb-16 pt-8">
-        <p className="text-[17px] leading-[1.95] text-stone-700">{title} 내용을 준비하고 있어요.</p>
+        <p className="text-[1.0625rem] leading-[1.95] text-stone-700">{title} 내용을 준비하고 있어요.</p>
         {kind === 'privacy' && (
           <p className="mt-6 font-sans text-sm leading-relaxed text-stone-600">
             현재 회원가입 시 수집하는 정보: 이메일, 닉네임, 비밀번호(암호화되어 저장), 마케팅 수신 동의 여부, 마이페이지에서

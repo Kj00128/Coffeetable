@@ -26,7 +26,7 @@ function Wordmark() {
   return (
     <a href={HOME_HREF} className="group inline-block" aria-label={`${APP_NAME} 메인으로`}>
       <span className="display block text-xl leading-none group-hover:text-accent-ink">{APP_NAME}</span>
-      <span className="eyebrow mt-2 block text-[10px] tracking-[0.18em]">{APP_TAGLINE}</span>
+      <span className="eyebrow mt-2 block text-[0.625rem] tracking-[0.18em]">{APP_TAGLINE}</span>
     </a>
   );
 }
@@ -46,13 +46,13 @@ function NavList({ route, sampleNotice }: { route: Route; sampleNotice: boolean 
                   <a
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`inline-flex items-baseline gap-2 py-1 text-[17px] transition-colors ${
+                    className={`inline-flex items-baseline gap-2 py-1 text-[1.0625rem] transition-colors ${
                       active ? 'italic text-ink' : 'text-stone-600 hover:text-ink'
                     }`}
                   >
                     {item.label}
                     {'soon' in item && item.soon && (
-                      <span className="font-mono text-[10px] not-italic tracking-[0.15em] text-stone-500">준비 중</span>
+                      <span className="font-mono text-[0.625rem] not-italic tracking-[0.15em] text-stone-500">준비 중</span>
                     )}
                   </a>
                 </li>

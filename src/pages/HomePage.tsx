@@ -62,7 +62,7 @@ export function HomePage({ notes }: Props) {
       <section id="home-intro" className="home-screen relative flex flex-col justify-center pb-16 pt-6">
         {/* 넓은 화면: 오른쪽에 경계가 드러나는 사진 (오른쪽 끝까지) */}
         {/* 크기는 가로 폭으로만 정해지고(세로 3:4) 세로 가운데에 놓여서, 스크롤 중 화면 높이가 바뀌어도 확대되지 않습니다 */}
-        <div className="hero-photo absolute -right-12 top-1/2 hidden w-[44%] -translate-y-1/2 lg:block">
+        <div className="hero-photo absolute hidden -translate-y-1/2 lg:block">
           <img
             src="/images/home-hero.jpg"
             alt="커피나무에 열린 커피 체리"
@@ -81,7 +81,7 @@ export function HomePage({ notes }: Props) {
             <span className="block whitespace-nowrap">스페셜티 커피,</span>
             <span className="block whitespace-nowrap">원두부터 레시피까지</span>
           </h1>
-          <p className="mt-7 max-w-xl text-[17px] leading-[1.95] text-stone-700 sm:text-lg">
+          <p className="mt-7 max-w-xl text-[1.0625rem] leading-[1.95] text-stone-700 sm:text-lg">
             여러 로스터리의 원두를 한곳에서 비교하고, 로스터리와 카페를 알아보고, 추출 레시피까지 나눌 수 있는
             공간이에요. 구매는 각 로스터리 공식몰에서 진행됩니다.
           </p>
@@ -123,7 +123,7 @@ export function HomePage({ notes }: Props) {
                 <span className="flex items-center justify-between">
                   <span className="eyebrow">{label}</span>
                   <span
-                    className={`px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] ${
+                    className={`px-2 py-0.5 font-mono text-[0.625rem] uppercase tracking-[0.14em] ${
                       ready ? 'bg-accent text-ink' : 'bg-sand text-stone-700'
                     }`}
                   >
@@ -132,8 +132,8 @@ export function HomePage({ notes }: Props) {
                 </span>
                 <Icon size={26} strokeWidth={1.25} className="mt-8" aria-hidden="true" />
                 <span className="mt-4 block text-2xl group-hover:text-accent-ink">{title}</span>
-                <span className="mt-3 block flex-1 text-[15px] leading-[1.85] text-stone-600">{description}</span>
-                <span className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-stone-600 group-hover:text-ink">
+                <span className="mt-3 block flex-1 text-[0.9375rem] leading-[1.85] text-stone-600">{description}</span>
+                <span className="mt-6 inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-stone-600 group-hover:text-ink">
                   바로 가기
                   <ArrowRight size={13} strokeWidth={1.5} aria-hidden="true" />
                 </span>
@@ -196,7 +196,7 @@ export function HomePage({ notes }: Props) {
                 </a>
               </h3>
               {featured.excerpt && (
-                <p className="mt-5 max-w-2xl text-[17px] leading-[1.95] text-stone-700">{featured.excerpt}</p>
+                <p className="mt-5 max-w-2xl text-[1.0625rem] leading-[1.95] text-stone-700">{featured.excerpt}</p>
               )}
               <a
                 href={noteHref(featured.id)}

@@ -5,6 +5,7 @@ import type { BeanWithRoastery } from '../types';
 import { Badge } from './Badge';
 import { BeanLabelArt } from './BeanLabelArt';
 import { CoverImage } from './CoverImage';
+import { FlavorDots } from './FlavorDots';
 import { FlavorTag } from './FlavorTag';
 import { RoastScale } from './RoastScale';
 import { WishlistButton } from './WishlistButton';
@@ -31,7 +32,7 @@ export function BeanCard({ bean, compact = false }: Props) {
   return (
     <article className="group relative flex w-full flex-col border border-stone-300 bg-paper transition-colors hover:border-ink has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent">
       <div className="relative aspect-[4/3] overflow-hidden border-b border-stone-300">
-        <div className={`h-full w-full ${soldOut ? 'opacity-35 grayscale' : ''}`}>
+        <div className={`relative h-full w-full ${soldOut ? 'opacity-35 grayscale' : ''}`}>
           <CoverImage
             src={bean.image_url}
             alt={`${roastery.name} ${bean.name}`}
@@ -39,16 +40,17 @@ export function BeanCard({ bean, compact = false }: Props) {
             muted={false}
             fallback={<BeanLabelArt bean={bean} compact={compact} />}
           />
+          <FlavorDots notes={bean.flavor_notes} size={compact ? 'md' : 'lg'} onPhoto={Boolean(bean.image_url)} />
         </div>
         {soldOut && (
-          <span className="absolute inset-x-0 top-1/2 -translate-y-1/2 bg-ink py-2 text-center font-mono text-[11px] uppercase tracking-[0.3em] text-paper">
+          <span className="absolute inset-x-0 top-1/2 -translate-y-1/2 bg-ink py-2 text-center font-mono text-[0.6875rem] uppercase tracking-[0.3em] text-paper">
             품절 · Sold out
           </span>
         )}
       </div>
 
       <div className={`flex flex-1 flex-col ${compact ? 'gap-2.5 p-3.5' : 'gap-4 p-5'} ${soldOut ? 'text-stone-500' : ''}`}>
-        <p className={`eyebrow flex items-center justify-between gap-3 ${compact ? 'text-[10px] tracking-[0.16em]' : ''}`}>
+        <p className={`eyebrow flex items-center justify-between gap-3 ${compact ? 'text-[0.625rem] tracking-[0.16em]' : ''}`}>
           {/* 카드 전체 링크 위로 올려서 따로 눌리게 합니다 */}
           <a
             href={roasteryHref(roastery.id)}
@@ -60,7 +62,7 @@ export function BeanCard({ bean, compact = false }: Props) {
         </p>
 
         {/* 제목 링크가 카드 전체를 덮어 클릭/키보드 접근이 가능하고, 새 탭으로도 열 수 있습니다. */}
-        <h3 className={compact ? 'text-[15px] leading-snug' : 'text-xl leading-snug'}>
+        <h3 className={compact ? 'text-[0.9375rem] leading-snug' : 'text-xl leading-snug'}>
           <a href={beanHref(bean.id)} className="outline-none after:absolute after:inset-0 group-hover:text-accent-ink">
             {bean.name}
           </a>
@@ -102,12 +104,12 @@ export function BeanCard({ bean, compact = false }: Props) {
           }`}
         >
           <div className="min-w-0">
-            <p className={`font-medium tabular-nums ${compact ? 'text-[13px]' : 'text-[15px]'} ${soldOut ? 'line-through' : ''}`}>
+            <p className={`font-medium tabular-nums ${compact ? 'text-[0.8125rem]' : 'text-[0.9375rem]'} ${soldOut ? 'line-through' : ''}`}>
               {formatKRW(bean.price)}
               <span className="font-normal text-stone-500"> / {formatWeight(bean.weight_g)}</span>
             </p>
             {per100 !== null && (
-              <p className={`mt-0.5 text-stone-500 tabular-nums ${compact ? 'text-[11px]' : 'text-xs'}`}>
+              <p className={`mt-0.5 text-stone-500 tabular-nums ${compact ? 'text-[0.6875rem]' : 'text-xs'}`}>
                 100g당 {formatKRW(per100)}
               </p>
             )}

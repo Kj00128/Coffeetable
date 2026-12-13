@@ -51,7 +51,7 @@ export function RoasteryDetailPage({ roastery, beans }: Props) {
           <h1 className="display text-[2rem] leading-tight sm:text-5xl">{roastery.name}</h1>
         </div>
 
-        <p className="mt-8 text-[17px] leading-[1.95] text-stone-700 sm:text-lg">{roastery.description}</p>
+        <p className="mt-8 text-[1.0625rem] leading-[1.95] text-stone-700 sm:text-lg">{roastery.description}</p>
         {roastery.address && <p className="mt-4 font-sans text-sm text-stone-600">{roastery.address}</p>}
 
         <a
@@ -71,7 +71,7 @@ export function RoasteryDetailPage({ roastery, beans }: Props) {
         </h2>
 
         {sortedBeans.length > 0 ? (
-          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-4">
+          <ul className="card-grid cg-md grid grid-cols-2 gap-3 md:grid-cols-3">
             {sortedBeans.map((bean) => (
               <li key={bean.id} className="flex">
                 <BeanCard bean={bean} compact />

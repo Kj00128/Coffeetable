@@ -18,7 +18,7 @@ export function BeanLabelArt({ bean, compact = false }: { bean: Bean; compact?: 
     >
       <p
         className={`flex items-center justify-between gap-3 font-mono uppercase ${
-          compact ? 'text-[9px] tracking-[0.14em]' : 'text-[10px] tracking-[0.2em]'
+          compact ? 'text-[0.5625rem] tracking-[0.14em]' : 'text-[0.625rem] tracking-[0.2em]'
         }`}
       >
         <span>{bean.process}</span>
@@ -30,17 +30,9 @@ export function BeanLabelArt({ bean, compact = false }: { bean: Bean; compact?: 
         {region && !compact && <p className="mt-1 text-sm opacity-80">{region}</p>}
       </div>
 
-      <div className="flex items-end justify-between gap-3">
-        {!compact && <p className="min-w-0 truncate text-[13px] italic opacity-90">{bean.flavor_notes.join(' / ')}</p>}
-        <span className={`flex shrink-0 gap-1 ${compact ? 'ml-auto' : ''}`}>
-          {bean.flavor_notes.slice(0, 4).map((note, i) => (
-            <span
-              key={`${note}-${i}`}
-              className={`rounded-full ${compact ? 'h-2 w-2' : 'h-2.5 w-2.5'}`}
-              style={{ backgroundColor: getFlavorTheme(note).bar }}
-            />
-          ))}
-        </span>
+      {/* 색 점은 카드에서 사진 위에 따로 얹습니다 (FlavorDots). 오른쪽 아래는 그 자리로 비워 둡니다 */}
+      <div className="flex min-h-[1.75rem] items-end pr-16">
+        {!compact && <p className="min-w-0 truncate text-[0.8125rem] italic opacity-90">{bean.flavor_notes.join(' / ')}</p>}
       </div>
     </div>
   );

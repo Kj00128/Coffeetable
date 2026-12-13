@@ -25,7 +25,7 @@ function SpecRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-stone-200 py-3 last:border-b-0">
       <dt className="font-sans text-sm text-stone-500">{label}</dt>
-      <dd className="text-[16px]">{children}</dd>
+      <dd className="text-[1rem]">{children}</dd>
     </div>
   );
 }
@@ -79,7 +79,7 @@ export function BeanDetailPage({ bean }: { bean: BeanWithRoastery }) {
         {/* 모바일에서는 가격과 구매 버튼이 먼저, 넓은 화면에서는 오른쪽에 고정 */}
         <aside className="border border-stone-300 bg-sand/40 p-6 lg:sticky lg:top-8 lg:order-last">
           <p className="eyebrow">{bean.is_available ? '판매 중' : '품절'}</p>
-          <p className="mt-3 font-mono text-[28px] font-medium tabular-nums">{formatKRW(bean.price)}</p>
+          <p className="mt-3 font-mono text-[1.75rem] font-medium tabular-nums">{formatKRW(bean.price)}</p>
           <dl className="mt-4 space-y-1.5 border-t border-stone-300 pt-4 font-mono text-sm text-stone-700">
             <div className="flex justify-between gap-3">
               <dt>용량</dt>
@@ -145,7 +145,7 @@ export function BeanDetailPage({ bean }: { bean: BeanWithRoastery }) {
           {/* brew_guide 가 있을 때만 렌더링 */}
           {brewGuide && (
             <Section label="추출 가이드">
-              <p className="whitespace-pre-line text-[17px] leading-[1.95] text-stone-800">{brewGuide}</p>
+              <p className="whitespace-pre-line text-[1.0625rem] leading-[1.95] text-stone-800">{brewGuide}</p>
             </Section>
           )}
 
@@ -161,7 +161,7 @@ export function BeanDetailPage({ bean }: { bean: BeanWithRoastery }) {
               )}
               <div className="min-w-0">
                 <p className="text-xl">{roastery.name}</p>
-                <p className="mt-3 text-[16px] leading-[1.9] text-stone-700">{roastery.description}</p>
+                <p className="mt-3 text-[1rem] leading-[1.9] text-stone-700">{roastery.description}</p>
                 <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.18em]">
                   <a href={roasteryHref(roastery.id)} className="text-link inline-flex items-center gap-1.5">
                     로스터리 보기

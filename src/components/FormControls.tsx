@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 /** 입력칸 공통 스타일: 아래 선만 있는 에디토리얼 입력칸 */
 export const inputClass =
-  'w-full border-0 border-b border-stone-400 bg-transparent px-0 py-2.5 font-sans text-[16px] placeholder:text-stone-400 focus:border-ink focus:outline-none focus:ring-0 disabled:text-stone-500';
+  'w-full border-0 border-b border-stone-400 bg-transparent px-0 py-2.5 font-sans text-[1rem] placeholder:text-stone-400 focus:border-ink focus:outline-none focus:ring-0 disabled:text-stone-500';
 
 export function Field({
   label,

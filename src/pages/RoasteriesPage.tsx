@@ -78,7 +78,7 @@ export function RoasteriesPage({ catalog, view }: Props) {
       />
 
       {catalog.status === 'loading' && (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-4" aria-busy="true" aria-label="로스터리를 불러오는 중">
+        <div className="card-grid cg-md grid grid-cols-2 gap-3 md:grid-cols-3" aria-busy="true" aria-label="로스터리를 불러오는 중">
           {Array.from({ length: 3 }, (_, i) => (
             <div key={i} className="h-40 bg-sand/50" />
           ))}
@@ -98,7 +98,7 @@ export function RoasteriesPage({ catalog, view }: Props) {
           <p className="eyebrow mb-6 border-b border-ink pb-3" aria-live="polite">
             로스터리 <span className="text-ink">{roasteries.length}</span>곳
           </p>
-          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-4">
+          <ul className="card-grid cg-md grid grid-cols-2 gap-3 md:grid-cols-3">
             {roasteries.map((r) => (
               <li key={r.id} className="flex">
                 <RoasteryCard roastery={r} beanCount={beanCounts.get(r.id) ?? 0} />
@@ -132,8 +132,8 @@ export function RoasteriesPage({ catalog, view }: Props) {
                         className="flex w-full items-center justify-between gap-3 px-2 py-4 text-left"
                       >
                         <span className="min-w-0">
-                          <span className={`block text-[17px] ${selected ? 'italic' : ''}`}>{r.name}</span>
-                          <span className="eyebrow mt-1 block text-[10px]">{r.region}</span>
+                          <span className={`block text-[1.0625rem] ${selected ? 'italic' : ''}`}>{r.name}</span>
+                          <span className="eyebrow mt-1 block text-[0.625rem]">{r.region}</span>
                         </span>
                         <span className="shrink-0 font-mono text-xs text-stone-600">
                           원두 <span className="tabular-nums">{beanCounts.get(r.id) ?? 0}</span>종
@@ -142,7 +142,7 @@ export function RoasteriesPage({ catalog, view }: Props) {
 
                       {selected && (
                         <div className="px-2 pb-5">
-                          <p className="text-[15px] leading-[1.8] text-stone-700">{r.description}</p>
+                          <p className="text-[0.9375rem] leading-[1.8] text-stone-700">{r.description}</p>
                           {r.address && <p className="mt-2 font-sans text-xs text-stone-600">{r.address}</p>}
                           <a
                             href={roasteryHref(r.id)}

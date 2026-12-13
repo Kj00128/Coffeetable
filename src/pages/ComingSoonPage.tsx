@@ -14,7 +14,7 @@ export function ComingSoonPage({ eyebrow, title, description }: Props) {
         {eyebrow} <span aria-hidden="true">·</span> 준비 중
       </p>
       <h1 className="display mt-4 text-[2rem] leading-tight sm:text-5xl">{title}</h1>
-      <p className="mt-6 text-[17px] leading-[1.9] text-stone-700 sm:text-lg">{description}</p>
+      <p className="mt-6 text-[1.0625rem] leading-[1.9] text-stone-700 sm:text-lg">{description}</p>
       <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-stone-300 pt-6 font-mono text-xs uppercase tracking-[0.18em]">
         <a href={BEANS_HREF} className="text-link">
           원두 둘러보기

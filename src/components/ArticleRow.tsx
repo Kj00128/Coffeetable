@@ -11,7 +11,7 @@ export function ArticleRow({ article }: { article: Article }) {
         <span className="text-stone-500">{article.category}</span>
       </p>
       <div>
-        <h3 className="text-xl leading-snug sm:text-[22px]">
+        <h3 className="text-xl leading-snug sm:text-[1.375rem]">
           <a
             href={noteHref(article.id)}
             className="outline-none after:absolute after:inset-0 group-hover:text-accent-ink focus-visible:underline"
@@ -20,7 +20,7 @@ export function ArticleRow({ article }: { article: Article }) {
           </a>
         </h3>
         {article.excerpt && (
-          <p className="mt-2 max-w-2xl text-[15px] leading-[1.85] text-stone-600">{article.excerpt}</p>
+          <p className="mt-2 max-w-2xl text-[0.9375rem] leading-[1.85] text-stone-600">{article.excerpt}</p>
         )}
       </div>
     </article>

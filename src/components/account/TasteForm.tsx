@@ -33,7 +33,7 @@ function ChipGroup({
               type="button"
               aria-pressed={active}
               onClick={() => onToggle(option)}
-              className={`inline-flex items-center gap-1.5 border px-3 py-1.5 font-sans text-[13px] transition-colors ${
+              className={`inline-flex items-center gap-1.5 border px-3 py-1.5 font-sans text-[0.8125rem] transition-colors ${
                 active ? 'border-ink bg-ink text-paper' : 'border-stone-300 bg-paper text-stone-700 hover:border-ink'
               }`}
             >
