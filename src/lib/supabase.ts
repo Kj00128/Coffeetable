@@ -11,8 +11,7 @@ export const isSupabaseConfigured = Boolean(url && anonKey && /^https?:\/\//.tes
  * 환경변수가 없으면 null → 목업 데이터와 샘플 로그인을 사용합니다.
  *
  * 로그인 메일(가입 인증, 비밀번호 재설정)의 링크는 '?code=...' 형태(PKCE)로 돌아오게 했습니다.
- * 이 사이트는 주소의 '#' 뒤를 페이지 이동에 쓰기 때문에, '#access_token=...' 형태로 돌아오면
- * 페이지 주소와 섞여 버리기 때문입니다.
+ * 토큰이 주소창에 그대로 드러나지 않는 더 안전한 방식입니다.
  */
 export const supabase: SupabaseClient | null = isSupabaseConfigured
   ? createClient(url as string, anonKey as string, {
@@ -25,11 +24,15 @@ export const supabase: SupabaseClient | null = isSupabaseConfigured
     })
   : null;
 
-/** 메일 링크나 소셜 로그인 후 돌아올 주소. 'auth' 값으로 어떤 이유로 돌아왔는지 구분합니다. */
+/**
+ * 메일 링크나 소셜 로그인 후 돌아올 주소. 'auth' 값으로 어떤 이유로 돌아왔는지 구분합니다.
+ * 항상 사이트 첫 주소(/)로 돌아오게 하고, 앱이 'auth' 값을 보고 알맞은 페이지로 보냅니다.
+ * Supabase의 Redirect URLs 에 'https://내도메인/**' 이 등록되어 있어야 합니다.
+ */
 export type AuthReturn = 'confirmed' | 'recovery';
 
 export function authRedirectUrl(kind: AuthReturn): string {
-  return `${window.location.origin}${window.location.pathname}?auth=${kind}`;
+  return `${window.location.origin}/?auth=${kind}`;
 }
 
 /** 돌아온 주소에서 'auth' 값을 읽고 주소창에서는 지웁니다. 앱 시작 시 한 번만 호출하세요. */

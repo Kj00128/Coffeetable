@@ -10,6 +10,7 @@ export const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: 'default', label: '기본순' },
   { value: 'price-asc', label: '가격 낮은순' },
   { value: 'per100g-asc', label: '100g당 가격순' },
+  { value: 'roastery', label: '로스터리별' },
 ];
 
 export function sortByOrder(values: string[], order: readonly string[]): string[] {

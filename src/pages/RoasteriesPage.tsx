@@ -5,7 +5,7 @@ import { PageHeading } from '../components/PageHeading';
 import { RoasteryCard } from '../components/RoasteryCard';
 import { RoasteryMap, type MapPoint } from '../components/RoasteryMap';
 import type { useCatalog } from '../hooks/useCatalog';
-import { ROASTERIES_HREF, ROASTERIES_MAP_HREF, replaceHash, roasteryHref } from '../hooks/useRoute';
+import { ROASTERIES_HREF, ROASTERIES_MAP_HREF, replaceRoute, roasteryHref } from '../hooks/useRoute';
 
 interface Props {
   catalog: ReturnType<typeof useCatalog>;
@@ -25,7 +25,7 @@ function ViewToggle({ view }: { view: 'list' | 'map' }) {
         <a
           key={key}
           href={href}
-          onClick={replaceHash}
+          onClick={replaceRoute}
           aria-current={view === key ? 'true' : undefined}
           className={`inline-flex items-center gap-2 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] transition-colors ${
             view === key ? 'bg-ink text-paper' : 'text-stone-700 hover:text-ink'

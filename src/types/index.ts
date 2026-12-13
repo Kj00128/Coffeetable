@@ -42,7 +42,7 @@ export interface CatalogData {
   source: 'supabase' | 'mock';
 }
 
-export type SortKey = 'default' | 'price-asc' | 'per100g-asc';
+export type SortKey = 'default' | 'price-asc' | 'per100g-asc' | 'roastery';
 
 /** Supabase `articles` 테이블 (칼럼, 커피 노트) */
 export interface Article {

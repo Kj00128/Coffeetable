@@ -93,7 +93,11 @@ export default function App() {
   useEffect(() => {
     if (route.name !== 'beans' && route.name !== 'roasteries') return;
     const key = route.name;
+    const listPath = key === 'beans' ? BEANS_HREF : ROASTERIES_HREF;
     const onScroll = () => {
+      // 상세 페이지로 넘어가는 순간 화면이 맨 위로 올라가며 생기는 스크롤은 기록하지 않습니다.
+      // (주소가 이미 바뀐 뒤라면 목록 화면의 스크롤이 아닙니다.)
+      if (window.location.pathname !== listPath) return;
       listScroll.current[key] = window.scrollY;
     };
     window.addEventListener('scroll', onScroll, { passive: true });

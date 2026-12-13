@@ -8,12 +8,19 @@ const toggleIn = (list: string[], value: string) =>
 
 const compare = (a: number, b: number) => (a === b ? 0 : a < b ? -1 : 1);
 
-/** 어떤 정렬이든 품절 원두는 뒤로 보냅니다. '기본순'은 원래 데이터 순서를 유지합니다. */
+/**
+ * 어떤 정렬이든 품절 원두는 뒤로 보냅니다. '기본순'은 원래 데이터 순서를 유지합니다.
+ * '로스터리별'은 로스터리 이름 가나다순으로 모으고, 각 로스터리 안에서는 품절을 뒤로 보냅니다.
+ */
 function sortBeans(list: BeanWithRoastery[], sort: SortKey): BeanWithRoastery[] {
   const per100 = (b: BeanWithRoastery) =>
     pricePer100g(b.price, b.weight_g) ?? Number.POSITIVE_INFINITY;
 
   return [...list].sort((a, b) => {
+    if (sort === 'roastery') {
+      const byRoastery = a.roastery.name.localeCompare(b.roastery.name, 'ko');
+      if (byRoastery !== 0) return byRoastery;
+    }
     const availability = compare(a.is_available ? 0 : 1, b.is_available ? 0 : 1);
     if (availability !== 0) return availability;
     if (sort === 'price-asc') return compare(a.price, b.price);
@@ -28,6 +35,8 @@ export function useBeanExplorer(beans: BeanWithRoastery[]) {
   const [processes, setProcesses] = useState<string[]>([]);
   const [roastLevels, setRoastLevels] = useState<string[]>([]);
   const [sort, setSort] = useState<SortKey>('default');
+  // 로스터리별 보기에서 '더보기'로 펼친 로스터리. 상세에 다녀와도 펼친 상태가 유지되도록 여기서 들고 있습니다.
+  const [expandedRoasteries, setExpandedRoasteries] = useState<string[]>([]);
 
   // 필터 선택지는 실제 데이터에서 뽑습니다.
   const roasteryOptions = useMemo(() => {
@@ -90,6 +99,8 @@ export function useBeanExplorer(beans: BeanWithRoastery[]) {
     toggleRoastery: (id: string) => setRoasteryIds((prev) => toggleIn(prev, id)),
     toggleProcess: (v: string) => setProcesses((prev) => toggleIn(prev, v)),
     toggleRoastLevel: (v: string) => setRoastLevels((prev) => toggleIn(prev, v)),
+    expandedRoasteries,
+    toggleExpandedRoastery: (id: string) => setExpandedRoasteries((prev) => toggleIn(prev, id)),
     roasteryOptions,
     processOptions,
     roastLevelOptions,
