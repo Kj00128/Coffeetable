@@ -1,2 +1,3 @@
-export const APP_NAME = 'Coffee Table';
-export const APP_TAGLINE = '국내 스페셜티 원두 카탈로그';
+/** 사이트 이름. 로고 글씨와 상세 페이지의 탭 제목에 쓰입니다. */
+export const APP_NAME = 'Round & Pour';
+export const APP_TAGLINE = '스페셜티 카탈로그';

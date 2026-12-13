@@ -78,7 +78,7 @@ export function HomePage({ notes }: Props) {
           <p className="eyebrow">Specialty Coffee Index</p>
           {/* 제목은 화면 폭에 맞춰 크기가 바뀌고, 항상 두 줄로 유지됩니다 */}
           <h1 className="display mt-5 text-[clamp(1.6rem,7vw,2.6rem)] leading-[1.35] sm:text-[3rem] lg:text-[clamp(1.9rem,2.9vw,3.1rem)]">
-            <span className="block whitespace-nowrap">국내 스페셜티 커피,</span>
+            <span className="block whitespace-nowrap">스페셜티 커피,</span>
             <span className="block whitespace-nowrap">원두부터 레시피까지</span>
           </h1>
           <p className="mt-7 max-w-xl text-[17px] leading-[1.95] text-stone-700 sm:text-lg">

@@ -1,6 +1,6 @@
-# Bean Index
+# Round & Pour
 
-국내 스페셜티 로스터리의 원두를 한곳에서 탐색하고 비교하는 웹사이트 1차 MVP입니다.
+스페셜티 로스터리의 원두를 한곳에서 탐색하고 비교하는 웹사이트 1차 MVP입니다.
 React + TypeScript + Vite + Tailwind CSS + Supabase + lucide-react.
 
 ## 실행
@@ -56,7 +56,7 @@ src/
 - **정렬**: 어떤 정렬이든 품절 원두는 뒤로 보냅니다. 기본순은 데이터 순서를 유지합니다.
 - **추출 가이드**: `brew_guide`가 있을 때만 상세 모달에 섹션이 나타납니다. 확인하려면 목업 원두 하나에 문자열을 넣어 보세요.
 - **사진 확인**: 목업 원두의 `image_url`에 이미지 주소를 넣으면 사진 카드가 표시됩니다.
-- 앱 이름(`Bean Index`)은 임시입니다. `src/constants.ts`와 `index.html`의 title을 바꾸면 됩니다.
+- 사이트 이름(`Round & Pour`)은 `src/constants.ts`와 `index.html`(title, og 태그)에서 바꿉니다.
 - Supabase 조회는 기본 1,000행까지입니다. 원두가 그보다 많아지면 페이지네이션이 필요합니다.
 
 ## 칼럼 (articles)

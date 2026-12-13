@@ -73,7 +73,7 @@ export function RoasteriesPage({ catalog, view }: Props) {
       <PageHeading
         eyebrow="Roasteries"
         title="로스터리"
-        description="국내 스페셜티 로스터리를 목록이나 지도로 둘러보고, 각 로스터리의 원두를 확인해 보세요."
+        description="스페셜티 로스터리를 목록이나 지도로 둘러보고, 각 로스터리의 원두를 확인해 보세요."
         aside={<ViewToggle view={view} />}
       />
 

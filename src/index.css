@@ -33,6 +33,16 @@
   /* 큰 제목: 가늘고 자간이 넓은 명조 */
   .display {
     @apply font-serif font-light tracking-[0.08em];
+    /* 명조 글자의 왼쪽 여백(글자 크기의 약 4%)만큼 당겨서,
+       큰 제목의 왼쪽 선이 위아래 작은 글줄과 맞게 합니다 */
+    margin-left: -0.04em;
+  }
+
+  /* 큰 제목 바로 위의 작은 라벨(BEANS 등)은 눈으로 보기에 살짝 튀어나와 보여서
+     조금 오른쪽으로 밀어 큰 제목과 맞춥니다. (다른 곳의 작은 라벨은 그대로) */
+  .eyebrow:has(+ .display),
+  .eyebrow:has(+ * .display) {
+    padding-left: 0.15em;
   }
 
   /* 텍스트 링크 */
