@@ -9,7 +9,21 @@ import { useBeanExplorer } from './hooks/useBeanExplorer';
 import { useCatalog } from './hooks/useCatalog';
 import { AuthProvider } from './hooks/useAuth';
 import { WishlistProvider } from './hooks/useWishlist';
-import { BEANS_HREF, MY_HREF, NOTES_HREF, PRIVACY_HREF, RESET_HREF, TERMS_HREF, ROASTERIES_HREF, navigate, useRoute } from './hooks/useRoute';
+import {
+  BEANS_HREF,
+  MY_HREF,
+  NOTES_HREF,
+  PRIVACY_HREF,
+  RESET_HREF,
+  TERMS_HREF,
+  ROASTERIES_HREF,
+  beanHref,
+  findByKey,
+  navigate,
+  noteHref,
+  roasteryHref,
+  useRoute,
+} from './hooks/useRoute';
 import { ForgotPasswordPage, LoginPage, ResetPasswordPage, SignupPage } from './pages/AuthPages';
 import { LegalPage } from './pages/LegalPage';
 import { BeansPage } from './pages/BeansPage';
@@ -85,9 +99,23 @@ export default function App() {
   const detailId = 'id' in route ? route.id : null;
   const routeKey = detailId ? `${route.name}:${detailId}` : route.name;
 
-  const detailBean = route.name === 'bean' ? catalog.beans.find((b) => b.id === route.id) : undefined;
-  const detailRoastery = route.name === 'roastery' ? catalog.roasteries.find((r) => r.id === route.id) : undefined;
-  const detailNote = route.name === 'note' ? notes.articles.find((a) => a.id === route.id) : undefined;
+  const detailBean = route.name === 'bean' ? findByKey(catalog.beans, route.id) : undefined;
+  const detailRoastery = route.name === 'roastery' ? findByKey(catalog.roasteries, route.id) : undefined;
+  const detailNote = route.name === 'note' ? findByKey(notes.articles, route.id) : undefined;
+
+  // 예전 번호 주소(/beans/20000000-...)로 들어왔으면 주소창을 이름 주소(/beans/monochrome-...)로 바꿔 둡니다.
+  const canonicalHref = detailBean
+    ? beanHref(detailBean)
+    : detailRoastery
+      ? roasteryHref(detailRoastery)
+      : detailNote
+        ? noteHref(detailNote)
+        : null;
+  useEffect(() => {
+    if (canonicalHref && window.location.pathname !== canonicalHref) {
+      window.history.replaceState(window.history.state, '', canonicalHref + window.location.search);
+    }
+  }, [canonicalHref]);
 
   // 목록 화면(원두, 로스터리)에서는 스크롤 위치를 기억해 두었다가, 상세에서 돌아오면 복원합니다.
   useEffect(() => {

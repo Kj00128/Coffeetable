@@ -9,6 +9,7 @@ const p = (...blocks: string[]) => blocks.join('\n\n');
 export const mockArticles: Article[] = [
   {
     id: '30000000-0000-4000-8000-000000000001',
+    slug: 'anaerobic-fermentation',
     title: '무산소 발효, 낯선 향의 정체',
     excerpt:
       '와인, 럼, 열대 과일. 요즘 원두 소개에 자주 보이는 무산소 가공이 무엇이고 어떤 맛을 기대하면 좋을지 정리했어요.',
@@ -30,6 +31,7 @@ export const mockArticles: Article[] = [
   },
   {
     id: '30000000-0000-4000-8000-000000000002',
+    slug: 'washed-natural-honey',
     title: '워시드, 내추럴, 허니 한눈에 보기',
     excerpt: '같은 산지의 커피도 가공 방식에 따라 맛이 달라져요. 가장 자주 보는 세 가지 가공을 짧게 정리했어요.',
     category: '가공',
@@ -50,6 +52,7 @@ export const mockArticles: Article[] = [
   },
   {
     id: '30000000-0000-4000-8000-000000000003',
+    slug: 'grind-size-hand-drip',
     title: '분쇄도 하나로 달라지는 핸드드립',
     excerpt: '레시피가 같은데 맛이 매번 다르다면 분쇄도부터 살펴보세요. 맛을 보고 분쇄도를 조정하는 기본 방향을 정리했어요.',
     category: '추출',
@@ -70,6 +73,7 @@ export const mockArticles: Article[] = [
   },
   {
     id: '30000000-0000-4000-8000-000000000004',
+    slug: 'when-to-brew-fresh-beans',
     title: '원두는 언제 마셔야 맛있을까',
     excerpt: '갓 볶은 원두가 꼭 가장 맛있는 건 아니에요. 원두를 쉬게 두는 이유와 기본적인 보관 방법을 소개해요.',
     category: '보관',
@@ -90,6 +94,7 @@ export const mockArticles: Article[] = [
   },
   {
     id: '30000000-0000-4000-8000-000000000005',
+    slug: 'yirgacheffe-vs-guji',
     title: '같은 에티오피아, 다른 컵',
     excerpt: '예가체프와 구지는 에티오피아 남부의 대표 산지예요. 두 이름에서 흔히 기대하는 맛과 고를 때 함께 볼 것을 정리했어요.',
     category: '산지',

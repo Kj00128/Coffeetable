@@ -191,7 +191,7 @@ export function HomePage({ notes }: Props) {
                 <time dateTime={featured.published_at}>{formatDate(featured.published_at)}</time>
               </p>
               <h3 className="mt-4 text-[1.6rem] leading-snug sm:text-[2rem]">
-                <a href={noteHref(featured.id)} className="hover:text-accent-ink">
+                <a href={noteHref(featured)} className="hover:text-accent-ink">
                   {featured.title}
                 </a>
               </h3>
@@ -199,7 +199,7 @@ export function HomePage({ notes }: Props) {
                 <p className="mt-5 max-w-2xl text-[1.0625rem] leading-[1.95] text-stone-700">{featured.excerpt}</p>
               )}
               <a
-                href={noteHref(featured.id)}
+                href={noteHref(featured)}
                 className="mt-7 inline-flex items-center gap-2 border-b border-ink pb-1 font-mono text-xs uppercase tracking-[0.2em] hover:border-accent hover:text-accent-ink"
               >
                 칼럼 읽기

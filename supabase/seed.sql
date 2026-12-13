@@ -96,3 +96,41 @@ on conflict (id) do nothing;
 -- 샘플 지우기 (원두는 로스터리를 지우면 함께 지워집니다)
 -- delete from public.roasteries where id::text like '10000000-%';
 -- delete from public.articles where id::text like '30000000-%';
+
+-- 주소용 이름(slug). 저장할 때 임시 이름(번호 앞 8자리)이 붙어 있던 샘플에만 정식 이름을 붙입니다.
+update public.roasteries r set slug = v.slug
+from (values
+  ('10000000-0000-4000-8000-000000000001'::uuid, 'monochrome-roasters'),
+  ('10000000-0000-4000-8000-000000000002'::uuid, 'neoul-coffee-works'),
+  ('10000000-0000-4000-8000-000000000003'::uuid, 'paranmun-roasters'),
+  ('10000000-0000-4000-8000-000000000004'::uuid, 'doldam-roastery')
+) as v(id, slug)
+where r.id = v.id and r.slug ~ '^[0-9a-f]{8}(-[0-9]+)?$';
+
+update public.beans b set slug = v.slug
+from (values
+  ('20000000-0000-4000-8000-000000000001'::uuid, 'monochrome-ethiopia-yirgacheffe-kochere'),
+  ('20000000-0000-4000-8000-000000000002'::uuid, 'monochrome-kenya-kiambu-aa'),
+  ('20000000-0000-4000-8000-000000000003'::uuid, 'monochrome-panama-boquete-geisha'),
+  ('20000000-0000-4000-8000-000000000004'::uuid, 'neoul-ethiopia-guji-natural'),
+  ('20000000-0000-4000-8000-000000000005'::uuid, 'neoul-colombia-huila-pink-bourbon-honey'),
+  ('20000000-0000-4000-8000-000000000006'::uuid, 'neoul-costa-rica-tarrazu-red-honey'),
+  ('20000000-0000-4000-8000-000000000007'::uuid, 'paranmun-guatemala-antigua'),
+  ('20000000-0000-4000-8000-000000000008'::uuid, 'paranmun-brazil-cerrado-natural'),
+  ('20000000-0000-4000-8000-000000000009'::uuid, 'paranmun-rwanda-kivu-washed'),
+  ('20000000-0000-4000-8000-000000000010'::uuid, 'doldam-brazil-mogiana-dark'),
+  ('20000000-0000-4000-8000-000000000011'::uuid, 'doldam-colombia-narino-deep-roast'),
+  ('20000000-0000-4000-8000-000000000012'::uuid, 'doldam-el-salvador-pacamara-anaerobic')
+) as v(id, slug)
+where b.id = v.id and b.slug ~ '^[0-9a-f]{8}(-[0-9]+)?$';
+
+update public.articles a set slug = v.slug
+from (values
+  ('30000000-0000-4000-8000-000000000001'::uuid, 'anaerobic-fermentation'),
+  ('30000000-0000-4000-8000-000000000002'::uuid, 'washed-natural-honey'),
+  ('30000000-0000-4000-8000-000000000003'::uuid, 'grind-size-hand-drip'),
+  ('30000000-0000-4000-8000-000000000004'::uuid, 'when-to-brew-fresh-beans'),
+  ('30000000-0000-4000-8000-000000000005'::uuid, 'yirgacheffe-vs-guji')
+) as v(id, slug)
+where a.id = v.id and a.slug ~ '^[0-9a-f]{8}(-[0-9]+)?$';
+

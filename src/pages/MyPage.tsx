@@ -131,7 +131,7 @@ function RecentList({ beans, loading }: Props) {
       <ul className="border-t border-stone-200">
         {recent.map((bean) => (
           <li key={bean.id} className="border-b border-stone-200">
-            <a href={beanHref(bean.id)} className="group flex items-baseline justify-between gap-4 py-3.5">
+            <a href={beanHref(bean)} className="group flex items-baseline justify-between gap-4 py-3.5">
               <span className="min-w-0">
                 <span className="eyebrow mr-3 text-[0.625rem]">{bean.roastery.name}</span>
                 <span className="text-[1.0625rem] group-hover:text-accent-ink">{bean.name}</span>

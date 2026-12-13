@@ -13,7 +13,7 @@ export function ArticleRow({ article }: { article: Article }) {
       <div>
         <h3 className="text-xl leading-snug sm:text-[1.375rem]">
           <a
-            href={noteHref(article.id)}
+            href={noteHref(article)}
             className="outline-none after:absolute after:inset-0 group-hover:text-accent-ink focus-visible:underline"
           >
             {article.title}

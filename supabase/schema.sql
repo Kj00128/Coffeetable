@@ -176,3 +176,87 @@ grant select, insert, update on public.profiles to authenticated;
 
 -- 찜: 로그인한 회원이 본인 것만 읽기·추가·삭제 (RLS로 본인 행만)
 grant select, insert, delete on public.wishlists to authenticated;
+
+-- ============================================================
+-- 주소용 이름(slug): roundpour.com/beans/<slug>
+-- (supabase/migrations/002_slugs.sql 과 같은 내용. 여러 번 실행해도 안전)
+-- ============================================================
+-- 1) 칸 추가
+alter table public.roasteries add column if not exists slug text;
+alter table public.beans      add column if not exists slug text;
+alter table public.articles   add column if not exists slug text;
+
+-- 2) 자동 정리 + 겹침 방지 함수
+create or replace function public.set_unique_slug()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  base      text;
+  candidate text;
+  n         int := 1;
+  taken     boolean;
+begin
+  -- 영어 소문자/숫자 외의 글자는 '-' 로 바꾸고, 앞뒤의 '-' 는 지웁니다.
+  base := lower(coalesce(new.slug, ''));
+  base := regexp_replace(base, '[^a-z0-9]+', '-', 'g');
+  base := left(trim(both '-' from base), 80);
+  base := trim(both '-' from base);
+  if base = '' then
+    base := left(replace(new.id::text, '-', ''), 8);
+  end if;
+
+  candidate := base;
+  loop
+    execute format(
+      'select exists (select 1 from %I.%I where slug = $1 and id <> $2)',
+      tg_table_schema, tg_table_name
+    ) into taken using candidate, new.id;
+    exit when not taken;
+    n := n + 1;
+    candidate := base || '-' || n;
+  end loop;
+
+  new.slug := candidate;
+  return new;
+end;
+$$;
+
+-- 3) 저장할 때마다 위 함수가 돌도록 연결
+drop trigger if exists roasteries_set_slug on public.roasteries;
+create trigger roasteries_set_slug before insert or update of slug on public.roasteries
+  for each row execute function public.set_unique_slug();
+
+drop trigger if exists beans_set_slug on public.beans;
+create trigger beans_set_slug before insert or update of slug on public.beans
+  for each row execute function public.set_unique_slug();
+
+drop trigger if exists articles_set_slug on public.articles;
+create trigger articles_set_slug before insert or update of slug on public.articles
+  for each row execute function public.set_unique_slug();
+
+-- 직접 추가한 데이터처럼 아직 이름이 없는 줄은 임시 이름(번호 앞 8자리)을 붙입니다.
+update public.roasteries set slug = '' where slug is null;
+update public.beans      set slug = '' where slug is null;
+update public.articles   set slug = '' where slug is null;
+
+-- 5) 앞으로는 반드시 있고, 겹치지 않게
+alter table public.roasteries alter column slug set not null;
+alter table public.beans      alter column slug set not null;
+alter table public.articles   alter column slug set not null;
+
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'roasteries_slug_key') then
+    alter table public.roasteries add constraint roasteries_slug_key unique (slug);
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'beans_slug_key') then
+    alter table public.beans add constraint beans_slug_key unique (slug);
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'articles_slug_key') then
+    alter table public.articles add constraint articles_slug_key unique (slug);
+  end if;
+end;
+$$;

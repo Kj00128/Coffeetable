@@ -1,6 +1,8 @@
 /** Supabase `roasteries` 테이블 */
 export interface Roastery {
   id: string;
+  /** 주소용 이름 (예: monochrome-kenya-kiambu-aa). 없으면 id로 주소를 만듭니다. */
+  slug?: string | null;
   name: string;
   region: string;
   website_url: string;
@@ -16,6 +18,8 @@ export interface Roastery {
 /** Supabase `beans` 테이블 */
 export interface Bean {
   id: string;
+  /** 주소용 이름 (예: monochrome-kenya-kiambu-aa). 없으면 id로 주소를 만듭니다. */
+  slug?: string | null;
   roastery_id: string;
   name: string;
   origin: string;
@@ -47,6 +51,8 @@ export type SortKey = 'default' | 'price-asc' | 'per100g-asc' | 'roastery';
 /** Supabase `articles` 테이블 (칼럼, 커피 노트) */
 export interface Article {
   id: string;
+  /** 주소용 이름 (예: monochrome-kenya-kiambu-aa). 없으면 id로 주소를 만듭니다. */
+  slug?: string | null;
   title: string;
   /** 목록과 홈에 보이는 한두 문장 요약 */
   excerpt: string;

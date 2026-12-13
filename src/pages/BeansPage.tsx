@@ -249,7 +249,7 @@ export function BeansPage({ catalog, explorer }: Props) {
                   >
                     <div className="mb-4 flex items-baseline justify-between gap-3 border-b border-stone-300 pb-2">
                       <h2 id={`group-${roastery.id}`} className="min-w-0 truncate text-lg font-semibold sm:text-xl">
-                        <a href={roasteryHref(roastery.id)} className="hover:text-accent-ink">
+                        <a href={roasteryHref(roastery)} className="hover:text-accent-ink">
                           {roastery.name}
                         </a>
                         {roastery.region && (
@@ -257,7 +257,7 @@ export function BeansPage({ catalog, explorer }: Props) {
                         )}
                       </h2>
                       <a
-                        href={roasteryHref(roastery.id)}
+                        href={roasteryHref(roastery)}
                         className="eyebrow shrink-0 hover:text-ink"
                       >
                         {beans.length}종 · 로스터리 보기

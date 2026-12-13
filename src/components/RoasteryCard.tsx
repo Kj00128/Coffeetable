@@ -27,7 +27,7 @@ export function RoasteryCard({ roastery, beanCount }: Props) {
           />
         )}
         <h3 className="text-[1rem] leading-snug">
-          <a href={roasteryHref(roastery.id)} className="outline-none after:absolute after:inset-0 group-hover:text-accent-ink">
+          <a href={roasteryHref(roastery)} className="outline-none after:absolute after:inset-0 group-hover:text-accent-ink">
             {roastery.name}
           </a>
         </h3>

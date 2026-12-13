@@ -16,6 +16,7 @@ const R = {
 export const mockRoasteries: Roastery[] = [
   {
     id: R.monochrome,
+    slug: 'monochrome-roasters',
     name: '모노크롬 로스터스',
     region: '서울 성수',
     website_url: 'https://example.com/monochrome',
@@ -28,6 +29,7 @@ export const mockRoasteries: Roastery[] = [
   },
   {
     id: R.neoul,
+    slug: 'neoul-coffee-works',
     name: '너울 커피웍스',
     region: '부산 전포',
     website_url: 'https://example.com/neoul',
@@ -40,6 +42,7 @@ export const mockRoasteries: Roastery[] = [
   },
   {
     id: R.blueDoor,
+    slug: 'paranmun-roasters',
     name: '파란문 로스터스',
     region: '강릉',
     website_url: 'https://example.com/blue-door',
@@ -52,6 +55,7 @@ export const mockRoasteries: Roastery[] = [
   },
   {
     id: R.doldam,
+    slug: 'doldam-roastery',
     name: '돌담 로스터리',
     region: '제주 구좌',
     website_url: 'https://example.com/doldam',
@@ -68,6 +72,7 @@ export const mockBeans: Bean[] = [
   // 모노크롬 로스터스
   {
     id: '20000000-0000-4000-8000-000000000001',
+    slug: 'monochrome-ethiopia-yirgacheffe-kochere',
     roastery_id: R.monochrome,
     name: '에티오피아 예가체프 코체레',
     origin: '에티오피아 예가체프 코체레',
@@ -84,6 +89,7 @@ export const mockBeans: Bean[] = [
   },
   {
     id: '20000000-0000-4000-8000-000000000002',
+    slug: 'monochrome-kenya-kiambu-aa',
     roastery_id: R.monochrome,
     name: '케냐 키암부 AA',
     origin: '케냐 키암부',
@@ -100,6 +106,7 @@ export const mockBeans: Bean[] = [
   },
   {
     id: '20000000-0000-4000-8000-000000000003',
+    slug: 'monochrome-panama-boquete-geisha',
     roastery_id: R.monochrome,
     name: '파나마 보케테 게이샤',
     origin: '파나마 보케테',
@@ -118,6 +125,7 @@ export const mockBeans: Bean[] = [
   // 너울 커피웍스
   {
     id: '20000000-0000-4000-8000-000000000004',
+    slug: 'neoul-ethiopia-guji-natural',
     roastery_id: R.neoul,
     name: '에티오피아 구지 내추럴',
     origin: '에티오피아 구지 우라가',
@@ -134,6 +142,7 @@ export const mockBeans: Bean[] = [
   },
   {
     id: '20000000-0000-4000-8000-000000000005',
+    slug: 'neoul-colombia-huila-pink-bourbon-honey',
     roastery_id: R.neoul,
     name: '콜롬비아 우일라 핑크버번 허니',
     origin: '콜롬비아 우일라',
@@ -150,6 +159,7 @@ export const mockBeans: Bean[] = [
   },
   {
     id: '20000000-0000-4000-8000-000000000006',
+    slug: 'neoul-costa-rica-tarrazu-red-honey',
     roastery_id: R.neoul,
     name: '코스타리카 타라수 레드허니',
     origin: '코스타리카 타라수',
@@ -168,6 +178,7 @@ export const mockBeans: Bean[] = [
   // 파란문 로스터스
   {
     id: '20000000-0000-4000-8000-000000000007',
+    slug: 'paranmun-guatemala-antigua',
     roastery_id: R.blueDoor,
     name: '과테말라 안티구아',
     origin: '과테말라 안티구아',
@@ -184,6 +195,7 @@ export const mockBeans: Bean[] = [
   },
   {
     id: '20000000-0000-4000-8000-000000000008',
+    slug: 'paranmun-brazil-cerrado-natural',
     roastery_id: R.blueDoor,
     name: '브라질 세하도 내추럴',
     origin: '브라질 세하도 미네이루',
@@ -200,6 +212,7 @@ export const mockBeans: Bean[] = [
   },
   {
     id: '20000000-0000-4000-8000-000000000009',
+    slug: 'paranmun-rwanda-kivu-washed',
     roastery_id: R.blueDoor,
     name: '르완다 키부 워시드',
     origin: '르완다 키부',
@@ -218,6 +231,7 @@ export const mockBeans: Bean[] = [
   // 돌담 로스터리
   {
     id: '20000000-0000-4000-8000-000000000010',
+    slug: 'doldam-brazil-mogiana-dark',
     roastery_id: R.doldam,
     name: '브라질 모지아나 다크',
     origin: '브라질 모지아나',
@@ -234,6 +248,7 @@ export const mockBeans: Bean[] = [
   },
   {
     id: '20000000-0000-4000-8000-000000000011',
+    slug: 'doldam-colombia-narino-deep-roast',
     roastery_id: R.doldam,
     name: '콜롬비아 나리뇨 딥 로스트',
     origin: '콜롬비아 나리뇨',
@@ -250,6 +265,7 @@ export const mockBeans: Bean[] = [
   },
   {
     id: '20000000-0000-4000-8000-000000000012',
+    slug: 'doldam-el-salvador-pacamara-anaerobic',
     roastery_id: R.doldam,
     name: '엘살바도르 파카마라 무산소',
     origin: '엘살바도르 산타아나',

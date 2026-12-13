@@ -53,7 +53,7 @@ export function BeanCard({ bean, compact = false }: Props) {
         <p className={`eyebrow flex items-center justify-between gap-3 ${compact ? 'text-[0.625rem] tracking-[0.16em]' : ''}`}>
           {/* 카드 전체 링크 위로 올려서 따로 눌리게 합니다 */}
           <a
-            href={roasteryHref(roastery.id)}
+            href={roasteryHref(roastery)}
             className="relative z-10 truncate underline-offset-4 hover:text-ink hover:underline"
           >
             {roastery.name}
@@ -63,7 +63,7 @@ export function BeanCard({ bean, compact = false }: Props) {
 
         {/* 제목 링크가 카드 전체를 덮어 클릭/키보드 접근이 가능하고, 새 탭으로도 열 수 있습니다. */}
         <h3 className={compact ? 'text-[0.9375rem] leading-snug' : 'text-xl leading-snug'}>
-          <a href={beanHref(bean.id)} className="outline-none after:absolute after:inset-0 group-hover:text-accent-ink">
+          <a href={beanHref(bean)} className="outline-none after:absolute after:inset-0 group-hover:text-accent-ink">
             {bean.name}
           </a>
         </h3>

@@ -66,7 +66,7 @@ export function BeanDetailPage({ bean }: { bean: BeanWithRoastery }) {
         <p className="eyebrow flex flex-wrap items-center gap-x-3">
           {/* 첫 플레이버 노트 색의 작은 점 */}
           <span className="h-2 w-2 rounded-full" style={{ backgroundColor: theme.bar }} aria-hidden="true" />
-          <a href={roasteryHref(roastery.id)} className="hover:text-ink">
+          <a href={roasteryHref(roastery)} className="hover:text-ink">
             {roastery.name}
           </a>
           <span aria-hidden="true">·</span>
@@ -163,7 +163,7 @@ export function BeanDetailPage({ bean }: { bean: BeanWithRoastery }) {
                 <p className="text-xl">{roastery.name}</p>
                 <p className="mt-3 text-[1rem] leading-[1.9] text-stone-700">{roastery.description}</p>
                 <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.18em]">
-                  <a href={roasteryHref(roastery.id)} className="text-link inline-flex items-center gap-1.5">
+                  <a href={roasteryHref(roastery)} className="text-link inline-flex items-center gap-1.5">
                     로스터리 보기
                     <ArrowRight size={13} strokeWidth={1.5} aria-hidden="true" />
                   </a>

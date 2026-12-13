@@ -145,7 +145,7 @@ export function RoasteriesPage({ catalog, view }: Props) {
                           <p className="text-[0.9375rem] leading-[1.8] text-stone-700">{r.description}</p>
                           {r.address && <p className="mt-2 font-sans text-xs text-stone-600">{r.address}</p>}
                           <a
-                            href={roasteryHref(r.id)}
+                            href={roasteryHref(r)}
                             className="text-link mt-4 inline-block font-mono text-xs uppercase tracking-[0.16em]"
                           >
                             로스터리 보기

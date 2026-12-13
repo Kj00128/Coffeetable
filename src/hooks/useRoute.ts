@@ -4,12 +4,12 @@ import { useEffect, useState, type MouseEvent } from 'react';
  * 의존성 없는 간단한 라우터 (주소 예: roundpour.com/beans)
  *   /                          메인(홈)
  *   /beans                    원두 목록
- *   /beans/<id>               원두 상세
+ *   /beans/<slug>             원두 상세 (예: /beans/monochrome-kenya-kiambu-aa)
  *   /roasteries               로스터리 목록 보기
  *   /roasteries?view=map      로스터리 지도 보기
- *   /roasteries/<id>          로스터리 상세
+ *   /roasteries/<slug>        로스터리 상세
  *   /notes                    칼럼 목록
- *   /notes/<id>               칼럼 본문
+ *   /notes/<slug>             칼럼 본문
  *   /recipes                  레시피 공유
  *   /my                       마이페이지 (찜, 취향 요약, 최근 본 원두, 회원정보 요약)
  *   /my/recommend             추천 원두 (취향 고르기 + 맞춤 추천)
@@ -61,9 +61,17 @@ export const FORGOT_HREF = '/forgot';
 export const RESET_HREF = '/reset-password';
 export const TERMS_HREF = '/terms';
 export const PRIVACY_HREF = '/privacy';
-export const beanHref = (id: string) => `/beans/${encodeURIComponent(id)}`;
-export const roasteryHref = (id: string) => `/roasteries/${encodeURIComponent(id)}`;
-export const noteHref = (id: string) => `/notes/${encodeURIComponent(id)}`;
+/** 상세 주소에는 주소용 이름(slug)을 쓰고, 아직 없으면 고유 번호(id)를 씁니다. */
+type Addressable = { id: string; slug?: string | null };
+const keyOf = (item: Addressable) => encodeURIComponent(item.slug || item.id);
+export const beanHref = (bean: Addressable) => `/beans/${keyOf(bean)}`;
+export const roasteryHref = (roastery: Addressable) => `/roasteries/${keyOf(roastery)}`;
+export const noteHref = (note: Addressable) => `/notes/${keyOf(note)}`;
+
+/** 주소의 값(slug 또는 예전 번호)으로 항목 찾기. 예전 번호 주소도 계속 열리게 합니다. */
+export function findByKey<T extends Addressable>(items: T[], key: string): T | undefined {
+  return items.find((item) => item.slug === key) ?? items.find((item) => item.id === key);
+}
 
 function decodeId(raw: string): string | null {
   try {

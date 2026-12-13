@@ -52,13 +52,13 @@ export function MiniBeanCard({ bean }: { bean: BeanWithRoastery }) {
 
       <div className={`flex flex-1 flex-col gap-1 p-2.5 ${soldOut ? 'text-stone-500' : ''}`}>
         <a
-          href={roasteryHref(roastery.id)}
+          href={roasteryHref(roastery)}
           className="relative z-10 truncate font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-stone-600 underline-offset-2 hover:text-ink hover:underline"
         >
           {roastery.name}
         </a>
         <h3 className="line-clamp-2 text-[0.8125rem] leading-snug">
-          <a href={beanHref(bean.id)} className="outline-none after:absolute after:inset-0 group-hover:text-accent-ink">
+          <a href={beanHref(bean)} className="outline-none after:absolute after:inset-0 group-hover:text-accent-ink">
             {bean.name}
           </a>
         </h3>
